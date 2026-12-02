@@ -1,0 +1,5 @@
+content:
+  - name: site
+    label: Site Fada Fit
+    type: file
+    path: fada-fit.html
