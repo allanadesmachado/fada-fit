@@ -1,0 +1,261 @@
+[
+  {
+    "id": "macaquinho-muse-rose",
+    "nome": "Macaquinho Muse",
+    "categoria": "macaquinhos",
+    "preco": 144.9,
+    "descricao": "Macaquinho com modelagem que acompanha o corpo, tecido leve e firme.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      },
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Cinza",
+        "hex": "#8A8A8A",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": [
+      "GG"
+    ]
+  },
+  {
+    "id": "legging-flare-noir",
+    "nome": "Legging Flare",
+    "categoria": "leggings",
+    "preco": 144.9,
+    "descricao": "Legging flare de cintura alta, não marca e não fica transparente.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Grafite",
+        "hex": "#4A4A4A",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": []
+  },
+  {
+    "id": "top-halter-rose",
+    "nome": "Top Halter",
+    "categoria": "tops",
+    "preco": 89.9,
+    "descricao": "Top com sustentação média e amarração no pescoço.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      },
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Cinza",
+        "hex": "#B5B5B5",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "esgotados": [
+      "P"
+    ]
+  },
+  {
+    "id": "macaquinho-upper-preto",
+    "nome": "Macaquinho Upper",
+    "categoria": "macaquinhos",
+    "preco": 144.9,
+    "descricao": "Macaquinho de alça larga, ideal para treino e para o dia a dia.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": []
+  },
+  {
+    "id": "short-air-cinza",
+    "nome": "Short Air",
+    "categoria": "shorts",
+    "preco": 79.9,
+    "descricao": "Short leve com cintura alta e toque macio.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Cinza",
+        "hex": "#8A8A8A",
+        "foto": ""
+      },
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      },
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": [
+      "M"
+    ]
+  },
+  {
+    "id": "top-cut-rose",
+    "nome": "Top Cut",
+    "categoria": "tops",
+    "preco": 89.9,
+    "descricao": "Top com recorte frontal e costas modeladas.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      },
+      {
+        "nome": "Grafite",
+        "hex": "#4A4A4A",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G"
+    ],
+    "esgotados": []
+  },
+  {
+    "id": "short-flex-preto",
+    "nome": "Short Flex",
+    "categoria": "shorts",
+    "preco": 79.9,
+    "descricao": "Short flex de compressão média, firma sem apertar.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Cinza",
+        "hex": "#B5B5B5",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": []
+  },
+  {
+    "id": "legging-flex-rose",
+    "nome": "Legging Flex",
+    "categoria": "leggings",
+    "preco": 144.9,
+    "descricao": "Legging de cintura alta com compressão que modela.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "",
+    "cores": [
+      {
+        "nome": "Rosé",
+        "hex": "#C9A3A0",
+        "foto": ""
+      },
+      {
+        "nome": "Preto",
+        "hex": "#111111",
+        "foto": ""
+      },
+      {
+        "nome": "Cinza",
+        "hex": "#8A8A8A",
+        "foto": ""
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ],
+    "esgotados": [
+      "P",
+      "GG"
+    ]
+  }
+]
