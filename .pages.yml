@@ -1,5 +1,113 @@
 content:
-  - name: site
-    label: Site Fada Fit
+  - name: products
+    label: Produtos
     type: file
-    path: fada-fit.html
+    path: data/products.json
+    list: true
+    fields:
+      - name: id
+        label: Identificador (SKU)
+        type: string
+        required: true
+      - name: name
+        label: Nome do produto
+        type: string
+        required: true
+      - name: description
+        label: Descrição
+        type: text
+      - name: price
+        label: Preço original (R$)
+        type: number
+        required: true
+      - name: promotional_price
+        label: Preço promocional (R$)
+        type: number
+      - name: category
+        label: ID da categoria
+        type: string
+        required: true
+      - name: available
+        label: Disponível para pedidos
+        type: boolean
+      - name: featured
+        label: Produto em destaque
+        type: boolean
+      - name: main_image
+        label: Imagem principal
+        type: image
+      - name: images
+        label: Fotos adicionais
+        type: image
+        list: true
+      - name: colors
+        label: Cores
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Nome da cor
+            type: string
+          - name: hex
+            label: Código da cor (hex)
+            type: string
+          - name: image
+            label: Foto desta cor
+            type: image
+      - name: sizes
+        label: Tamanhos disponíveis
+        type: string
+        list: true
+      - name: sold_out_sizes
+        label: Tamanhos esgotados
+        type: string
+        list: true
+
+  - name: categories
+    label: Categorias
+    type: file
+    path: data/categories.json
+    list: true
+    fields:
+      - name: id
+        label: Identificador
+        type: string
+        required: true
+      - name: name
+        label: Nome
+        type: string
+        required: true
+
+  - name: settings
+    label: Configurações da loja
+    type: file
+    path: data/settings.json
+    fields:
+      - name: name
+        label: Nome da loja
+        type: string
+      - name: whatsapp
+        label: WhatsApp (com código do país, só números)
+        type: string
+      - name: instagram
+        label: Link do Instagram
+        type: string
+      - name: contact
+        label: Informações de contato
+        type: text
+      - name: tagline
+        label: Frase da loja
+        type: string
+      - name: minimum_pieces
+        label: Pedido mínimo (peças)
+        type: number
+      - name: announcement
+        label: Aviso no topo do site
+        type: string
+      - name: show_prices
+        label: Mostrar preços
+        type: boolean
+
+media:
+  input: media
+  output: media
