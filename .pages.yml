@@ -351,6 +351,63 @@ content:
                 - { value: "1.8", label: "Muito" }
                 - { value: "2.2", label: "Máximo" }
 
+  # ─────────────────────────── APARÊNCIA DO SITE ──────────────────────────
+  - name: aparencia
+    label: Aparência do site
+    icon: palette
+    type: file
+    path: data/aparencia.json
+    fields:
+      - name: fundo
+        label: Cor de fundo do site
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Fundo das páginas. Original: #FFFFFF (branco). Vazio = cor original. Dica: cores claras deixam as fotos e os textos mais legíveis."
+      - name: cabecalho
+        label: Cor de fundo do cabeçalho
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Faixa do topo com o nome da loja, o menu e o carrinho. Original: #FFFFFF (branco). Vazio = cor original."
+      - name: cabecalhoTexto
+        label: Cor do texto do cabeçalho
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Nome da loja, menu e carrinho. Original: #111111 (preto). Se ficar ilegível sobre o fundo do cabeçalho, o site troca sozinho por preto ou branco."
+      - name: texto
+        label: Cor dos textos
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Textos em geral (descrições, preços, rodapé). Original: #111111 (preto). Se ficar ilegível sobre o fundo do site, o site troca sozinho por preto ou branco."
+      - name: titulos
+        label: Cor dos títulos
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Títulos grandes e nomes dos produtos. Vazio = mesma cor dos textos."
+      - name: destaque
+        label: Cor de destaque
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "O rosé da marca: faixa de aviso no topo, botão do WhatsApp, palavras em itálico e detalhes. Original: #C9A3A0. O texto em cima dela fica preto ou branco sozinho."
+      - name: botoes
+        label: Cor dos botões
+        type: string
+        pattern:
+          regex: '^(#[0-9a-fA-F]{6})?$'
+          message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
+        description: "Botões principais (Ver peças, Adicionar ao carrinho) e a faixa \"Fale com a gente\". Original: #111111 (preto). O texto do botão fica preto ou branco sozinho."
+
   # ─────────────────────────────── LOJA ───────────────────────────────────
   - name: loja
     label: Dados da loja
