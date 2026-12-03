@@ -11,6 +11,7 @@ e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
 | `data/produtos.json`    | Lista de produtos (nome, preço, cores, tamanhos…)    |
 | `data/categorias.json`  | Lista de categorias (Tops, Shorts…)                  |
 | `data/loja.json`        | WhatsApp, Instagram, pedido mínimo, aviso do topo    |
+| `data/aparencia.json`   | Cores do site (fundo, cabeçalho, textos, botões)     |
 | `imagens/`              | Fotos enviadas pelo painel                           |
 | `.pages.yml`            | Configuração dos formulários do painel (não precisa mexer no dia a dia) |
 
@@ -198,6 +199,31 @@ O passo 2 é opcional: só serve para ela aparecer também na lista de escolha m
 Para **apagar uma categoria**, primeiro mude a categoria dos produtos dela, depois remova-a
 dos dois lugares acima.
 
+## Aparência do site (cores)
+
+No painel, abra **Aparência do site** para trocar as cores do site. Cada campo recebe um
+código de cor no formato `#RRGGBB` (ex.: `#F8ECEB`).
+
+| Campo                       | O que muda                                                    | Cor original |
+|-----------------------------|---------------------------------------------------------------|--------------|
+| Cor de fundo do site        | Fundo das páginas                                             | `#FFFFFF` (branco) |
+| Cor de fundo do cabeçalho   | Faixa com o nome da loja, o menu e o carrinho                 | `#FFFFFF` (branco) |
+| Cor do texto do cabeçalho   | Nome da loja, menu e carrinho                                 | `#111111` (preto) |
+| Cor dos textos              | Textos em geral: descrições, preços, rodapé                   | `#111111` (preto) |
+| Cor dos títulos             | Títulos grandes e nomes dos produtos                          | igual aos textos |
+| Cor de destaque             | Faixa de aviso no topo, botão do WhatsApp, palavras em itálico | `#C9A3A0` (rosé) |
+| Cor dos botões              | Botões principais e a faixa "Fale com a gente"                | `#111111` (preto) |
+
+- **Deixe o campo vazio** para voltar à cor original da marca.
+- Os tons de apoio (textos secundários, linhas e fundos clarinhos) se ajustam sozinhos
+  às cores escolhidas.
+- **Proteção contra texto ilegível:** se uma cor de texto quase sumir sobre o fundo
+  (ex.: texto branco em fundo branco), o site troca sozinho por preto ou branco. O texto
+  dentro dos botões e da faixa de aviso também fica preto ou branco automaticamente.
+- Para achar o código de uma cor, pesquise "seletor de cores" no Google, escolha a cor e
+  copie o código que começa com `#`.
+- Depois de salvar, espere 1 ou 2 minutos e atualize o site. Confira no celular também.
+
 ## Dados da loja
 
 Em **Dados da loja**:
@@ -242,3 +268,9 @@ Formato de um produto em `data/produtos.json` (tamanhos por cor):
 
 Para testar no computador, rode um servidor local (ex.: `python3 -m http.server`) e abra
 `http://localhost:8000/fada-fit.html`. Abrir o arquivo direto (file://) não carrega os JSON.
+
+Cores: `data/aparencia.json` é lido ao abrir o site pela função `aplicarAparencia` e vira
+variáveis CSS no `:root` (`--bg`, `--hdr`, `--hdr-ink`, `--ink`, `--head`, `--rose`, `--btn`;
+`--on-btn`, `--on-rose`, `--fin` e os tons `--muted`, `--line`, `--g1`… são calculados).
+Se o arquivo faltar ou um campo estiver vazio, vale a paleta original definida no CSS.
+A última aparência fica guardada no `localStorage` (`fadafit-aparencia`) para evitar piscar.
