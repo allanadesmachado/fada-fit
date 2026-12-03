@@ -163,11 +163,15 @@ function aplicarAparencia(a){a=a||{};const c={};for(const k in PADRAO)c[k]=hexOk
  /* Na faixa "Fale com a gente" (fundo = cor dos botões), se o destaque sumir no fundo, usa preto ou branco */
  const fin=contraste(c.destaque,c.botoes)>=1.8?c.destaque:melhor(c.botoes);set('--fin',fin);set('--on-fin',melhor(fin));
  /* Tons de apoio (textos secundários, linhas, fundos claros) acompanham o fundo e o texto escolhidos */
- if(fundo!==PADRAO.fundo||texto!==PADRAO.texto){set('--muted',mistura(texto,fundo,.35));set('--gray',mistura(texto,fundo,.5));set('--line',mistura(texto,fundo,.88));set('--g1',mistura(texto,fundo,.95));set('--g2',mistura(texto,fundo,.84))}
- if(fundo!==PADRAO.fundo||c.destaque!==PADRAO.destaque){set('--rose2',mistura(c.destaque,fundo,.45));set('--blush',mistura(c.destaque,fundo,.82))}
+ if(fundo!==PADRAO.fundo||texto!==PADRAO.texto){set('--muted',mistura(texto,fundo,.35));set('--gray',mistura(texto,fundo,.5));set('--line',mistura(texto,fundo,.88));set('--g1',mistura(texto,fundo,.95));set('--g2',mistura(texto,fundo,.84))}else['--muted','--gray','--line','--g1','--g2'].forEach(k=>r.removeProperty(k));
+ if(fundo!==PADRAO.fundo||c.destaque!==PADRAO.destaque){set('--rose2',mistura(c.destaque,fundo,.45));set('--blush',mistura(c.destaque,fundo,.82))}else['--rose2','--blush'].forEach(k=>r.removeProperty(k));
  document.documentElement.style.colorScheme=luz(fundo)<.2?'dark':'light'}
-try{const salvo=JSON.parse(localStorage.getItem('fadafit-aparencia')||'null');if(salvo)aplicarAparencia(salvo)}catch(e){}
-carregar('aparencia').then(a=>{aplicarAparencia(a);try{localStorage.setItem('fadafit-aparencia',JSON.stringify(a||{}))}catch(e){}}).catch(()=>{});
+/* Modo prévia (fada-fit.html?previa): usado pelo editor-de-cores.html. O site não lê as cores
+   salvas e passa a receber as cores escolhidas no editor, na hora. */
+const PREVIA=/[?&]previa(=|&|$)/.test(location.search);
+if(PREVIA){addEventListener('message',e=>{if(e.origin===location.origin&&e.data&&e.data.tipo==='fadafit-cores')aplicarAparencia(e.data.cores)});addEventListener('hashchange',()=>parent.postMessage({tipo:'fadafit-pagina',hash:location.hash},location.origin));parent.postMessage({tipo:'fadafit-previa-pronta'},location.origin)}
+else{try{const salvo=JSON.parse(localStorage.getItem('fadafit-aparencia')||'null');if(salvo)aplicarAparencia(salvo)}catch(e){}
+carregar('aparencia').then(a=>{aplicarAparencia(a);try{localStorage.setItem('fadafit-aparencia',JSON.stringify(a||{}))}catch(e){}}).catch(()=>{})}
 app.innerHTML='<div class="wrap" style="padding:120px 24px;text-align:center"><span class="eyebrow">Carregando…</span></div>';
 Promise.all([carregar('loja'),carregar('categorias'),carregar('produtos')]).then(([l,c,p])=>{LOJA=l||{};const lista=(v,k)=>Array.isArray(v)?v:((v&&v[k])||[]);CATEGORIAS=lista(c,'categorias');PRODUTOS=lista(p,'produtos').filter(x=>x&&x.id&&x.ativo!==false);PRODUTOS.forEach(x=>{x.categoria=catDe(x)});IG='https://www.instagram.com/'+String(LOJA.instagram||'').replace(/^@/,'')+'/';cartLoad();cartBadge();montarLayout();addEventListener('hashchange',route);route()}).catch(err=>{console.error(err);app.innerHTML='<div class="wrap" style="padding:120px 24px;text-align:center"><h1 class="page-h">Ops!</h1><p>Não foi possível carregar o catálogo. Atualize a página em instantes.</p></div>'});
 </script>

@@ -20,7 +20,7 @@ e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
 1. Acesse **https://app.pagescms.org** e clique em **Sign in with GitHub**.
 2. Na primeira vez, autorize o Pages CMS a acessar o repositório `fada-fit`.
 3. Escolha o repositório **fada-fit** e a branch **main**.
-4. No menu da esquerda aparecem: **Produtos**, **Categorias**, **Dados da loja** e **Media** (fotos).
+4. No menu da esquerda aparecem: **Produtos**, **Categorias**, **Aparência do site**, **Dados da loja** e **Media** (fotos).
 
 Toda alteração salva no painel é gravada no GitHub e o site é atualizado sozinho
 em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular, feche e abra a aba).
@@ -201,6 +201,36 @@ dos dois lugares acima.
 
 ## Aparência do site (cores)
 
+### Editor de cores com prévia ao vivo
+
+Para escolher as cores **vendo o site mudar na hora**, abra o editor de cores:
+
+**`https://allanadesmachado.github.io/fada-fit/editor-de-cores.html`**
+(é o endereço do site trocando `fada-fit.html` por `editor-de-cores.html`)
+
+- À esquerda (no celular, embaixo) ficam as 7 cores. Toque no quadradinho para abrir o seletor
+  de cores ou digite o código `#RRGGBB`. A prévia do site muda na hora.
+- Em cima da prévia, troque a página (**Início, Produto, Categoria, Carrinho**) e, no computador,
+  o tamanho da tela (**Celular** ou **Computador**). Também dá para navegar clicando no próprio site.
+- **Começar de uma paleta**: aplica um conjunto pronto de cores para você ajustar depois.
+- **Original** deixa o campo vazio (volta à cor da marca).
+- Se um texto ficar ilegível, aparece um aviso dizendo que o site vai usá-lo em preto ou branco.
+- O editor **não salva nada no site**. Quando gostar do resultado:
+  1. Toque em **Copiar** ao lado de cada cor (ou em **Copiar todas as cores**).
+  2. Abra o painel, entre em **Aparência do site** e cole cada código no campo de mesmo nome.
+     Onde o editor disser "vazio", apague o campo.
+  3. Clique em **Save**. Em 1 a 3 minutos o site muda.
+- As escolhas ficam guardadas no seu navegador: se fechar a aba, o editor abre de onde parou.
+  **Voltar às cores que estão no site** desfaz tudo e mostra as cores salvas no painel.
+- O editor não aparece no menu do site nem no Google.
+
+> **Por que a prévia não fica dentro do painel?** O Pages CMS (versão hospedada em
+> app.pagescms.org) não permite colocar uma prévia do site dentro do formulário, nem tem um
+> campo próprio de seletor de cores: isso só é possível instalando o Pages CMS num servidor
+> próprio, com programação. Por isso a prévia fica nesta página separada do site.
+
+### Campos no painel
+
 No painel, abra **Aparência do site** para trocar as cores do site. Cada campo recebe um
 código de cor no formato `#RRGGBB` (ex.: `#F8ECEB`).
 
@@ -274,3 +304,8 @@ variáveis CSS no `:root` (`--bg`, `--hdr`, `--hdr-ink`, `--ink`, `--head`, `--r
 `--on-btn`, `--on-rose`, `--fin` e os tons `--muted`, `--line`, `--g1`… são calculados).
 Se o arquivo faltar ou um campo estiver vazio, vale a paleta original definida no CSS.
 A última aparência fica guardada no `localStorage` (`fadafit-aparencia`) para evitar piscar.
+
+Editor de cores: `editor-de-cores.html` carrega `fada-fit.html?previa` num iframe. No modo
+`?previa` o site ignora `data/aparencia.json` e o `localStorage` e aplica as cores recebidas por
+`postMessage` (`{tipo:'fadafit-cores', cores}`, mesma origem), chamando `aplicarAparencia`.
+O rascunho do editor fica no `localStorage` (`fadafit-editor-cores`).
