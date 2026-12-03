@@ -1,15 +1,107 @@
-# Fada Fit
+# Fada Fit · site e catálogo
 
-Site institucional e catálogo da Fada Fit, publicado pelo GitHub Pages.
+Site institucional e catálogo de atacado da Fada Fit, publicado pelo GitHub Pages.
+Os produtos, as categorias e os dados da loja ficam em arquivos simples na pasta `data/`
+e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
 
-## Onde ficam os dados
+## Onde fica cada coisa
 
-O site lê tudo da pasta `data/`:
+| Pasta ou arquivo        | O que é                                              |
+|-------------------------|------------------------------------------------------|
+| `data/produtos.json`    | Lista de produtos (nome, preço, cores, tamanhos…)    |
+| `data/categorias.json`  | Lista de categorias (Tops, Shorts…)                  |
+| `data/loja.json`        | WhatsApp, Instagram, pedido mínimo, aviso do topo    |
+| `imagens/`              | Fotos enviadas pelo painel                           |
+| `.pages.yml`            | Configuração dos formulários do painel (não precisa mexer no dia a dia) |
 
-- `data/loja.json`: WhatsApp (só números, com 55 e DDD), Instagram (sem @), lema, pedido mínimo, aviso do topo e se mostra preço.
-- `data/categorias.json`: lista de categorias (`id` usado no link, `nome` e `foto` opcional).
-- `data/produtos.json`: lista de produtos. O `preco` é um número (ex.: `144.9`) e aparece na tela como `R$ 144,90`. O campo `categoria` deve ser o `id` de uma categoria. Use `"ativo": false` para esconder um produto sem apagá-lo.
+## Como entrar no painel
 
-As fotos ficam na pasta `imagens/` e são indicadas como `imagens/arquivo.jpg`.
+1. Acesse **https://app.pagescms.org** e clique em **Sign in with GitHub**.
+2. Na primeira vez, autorize o Pages CMS a acessar o repositório `fada-fit`.
+3. Escolha o repositório **fada-fit** e a branch **main**.
+4. No menu da esquerda aparecem: **Produtos**, **Categorias**, **Dados da loja** e **Media** (fotos).
 
-Para testar no computador, rode um servidor local (ex.: `python3 -m http.server`) e abra `http://localhost:8000/fada-fit.html`. Abrir o arquivo direto (file://) não carrega os JSON.
+Toda alteração salva no painel é gravada no GitHub e o site é atualizado sozinho
+em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular, feche e abra a aba).
+
+## Cadastrar um produto
+
+1. Abra **Produtos** e clique em **Add an entry** (adicionar) no fim da lista.
+2. Preencha:
+   - **Nome do produto**: como aparece no site.
+   - **Código do produto**: o endereço da página, em minúsculas e com hífen. Ex.: `legging-cintura-alta`.
+     Cada produto precisa de um código diferente.
+   - **Mostrar no site**: deixe marcado. Desmarque para esconder sem apagar.
+   - **Mostrar em "Mais vendidos"**: marque para aparecer na página inicial.
+   - **Categoria**: escolha na lista.
+   - **Preço**: só o número, com ponto nos centavos. Ex.: `144.90`. O site mostra "R$ 144,90".
+   - **Descrição**: texto livre.
+   - **Foto principal**: opcional. Sem ela, o site usa a foto da primeira cor.
+   - **Cores**: clique em **Add an entry** para cada cor. Para cada uma: nome (ex.: Rosé),
+     código da cor no formato `#RRGGBB` (ex.: `#E8A0B4`) e a foto do produto naquela cor.
+     No site, ao tocar na bolinha da cor, a foto muda.
+   - **Tamanhos da grade**: marque todos os tamanhos que o modelo tem.
+   - **Tamanhos esgotados**: marque os que estão sem estoque. Eles aparecem riscados.
+3. Clique em **Save** (salvar), no topo.
+
+**Editar:** abra o produto na lista, mude o que quiser e salve.
+**Apagar:** na lista de produtos, use o menu do item (ícone de três pontos ou lixeira) e salve.
+Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
+**Ordem:** os produtos aparecem no site na mesma ordem da lista. Arraste para reordenar.
+
+> Dica para o código da cor: pesquise "seletor de cores" no Google, escolha a cor e copie o código que começa com `#`.
+
+## Fotos
+
+- Envie as fotos pelo próprio campo de imagem (botão de upload) ou pela seção **Media**.
+  Elas ficam guardadas na pasta `imagens/`.
+- Use fotos verticais (formato 4:5, por exemplo 1200 × 1500 px), em **JPG** ou **WebP**,
+  com no máximo **500 KB** cada. Fotos pesadas deixam o site lento no celular.
+  O site gratuito https://squoosh.app reduz o tamanho sem perder qualidade.
+- Dê nomes simples aos arquivos, sem acentos nem espaços. Ex.: `legging-rose-frente.jpg`.
+- Apagar um produto **não** apaga as fotos dele. Para liberar espaço, apague-as em **Media**.
+
+## Categorias
+
+Em **Categorias** você muda o nome e a foto de cada categoria.
+
+Para **criar uma categoria nova** são dois passos (o segundo é para ela aparecer na
+lista de escolha dos produtos):
+
+1. Em **Categorias**, adicione o nome (ex.: Conjuntos) e o código (ex.: `conjuntos`). Salve.
+2. No GitHub, abra o arquivo `.pages.yml`, clique no lápis (editar) e, na parte `categoria`
+   dos produtos, acrescente uma linha igual às outras:
+
+   ```yaml
+            - { value: conjuntos, label: Conjuntos }
+   ```
+
+   Mantenha os mesmos espaços do início das linhas vizinhas e clique em **Commit changes**.
+
+Para **apagar uma categoria**, primeiro mude a categoria dos produtos dela, depois remova-a
+dos dois lugares acima.
+
+## Dados da loja
+
+Em **Dados da loja**:
+
+- **WhatsApp**: só números, com `55` e o DDD. Ex.: `5551999999999`. Todos os botões do site usam esse número.
+- **Usuário do Instagram**: só o nome, sem `@`. Ex.: `fadafit_oficial`.
+- **Pedido mínimo**: número de peças exibido no site e na mensagem do WhatsApp.
+- **Aviso da faixa no topo**: o texto da faixa fina no alto da página.
+- **Mostrar preços no site**: desmarque para esconder todos os preços.
+
+## Se algo der errado
+
+- **O site ficou em branco ou sem produtos:** provavelmente algum campo foi salvo de um jeito
+  que o site não entende. No GitHub, abra a aba **Commits**, veja a última alteração e,
+  se precisar, peça ajuda para desfazê-la. Nada se perde: o GitHub guarda todas as versões.
+- **O painel não mostra o repositório:** em https://github.com/settings/installations,
+  confira se o app Pages CMS tem acesso ao repositório `fada-fit`.
+- **Alteração não aparece no site:** espere alguns minutos e acompanhe em
+  **Actions** (no GitHub) a publicação do GitHub Pages.
+
+## Para quem for mexer no código
+
+Para testar no computador, rode um servidor local (ex.: `python3 -m http.server`) e abra
+`http://localhost:8000/fada-fit.html`. Abrir o arquivo direto (file://) não carrega os JSON.

@@ -1,5 +1,172 @@
+# Configuração do Pages CMS (https://app.pagescms.org)
+# Define os formulários do painel para editar o catálogo da Fada Fit.
+# Os dados ficam em arquivos JSON na pasta data/ e as fotos na pasta imagens/.
+
+media:
+  input: imagens
+  output: imagens
+  categories: [image]
+  rename: safe
+
 content:
-  - name: site
-    label: Site Fada Fit
+  # ─────────────────────────────── PRODUTOS ───────────────────────────────
+  - name: produtos
+    label: Produtos
+    icon: shirt
     type: file
-    path: fada-fit.html
+    path: data/produtos.json
+    list: true
+    fields:
+      - name: nome
+        label: Nome do produto
+        type: string
+        required: true
+        description: "Ex.: Legging Cintura Alta Rosé"
+      - name: id
+        label: Código do produto (endereço da página)
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: "Use só letras minúsculas sem acento, números e hífen. Ex.: legging-cintura-alta"
+        description: "Precisa ser único. Não mude depois de divulgar o link do produto."
+      - name: ativo
+        label: Mostrar no site
+        type: boolean
+        default: true
+        description: "Desmarque para esconder o produto sem apagá-lo."
+      - name: destaque
+        label: Mostrar em "Mais vendidos"
+        type: boolean
+        default: false
+      - name: categoria
+        label: Categoria
+        type: select
+        required: true
+        description: "Para criar uma categoria nova, veja o README (seção \"Categorias\")."
+        options:
+          values:
+            - { value: tops, label: Tops }
+            - { value: shorts, label: Shorts }
+            - { value: macaquinhos, label: Macaquinhos }
+            - { value: leggings, label: Leggings }
+      - name: preco
+        label: Preço de atacado por peça (R$)
+        type: number
+        options:
+          min: 0
+        description: "Só o número, com ponto nos centavos. Ex.: 144.90. Deixe vazio para não mostrar preço."
+      - name: descricao
+        label: Descrição
+        type: text
+      - name: foto
+        label: Foto principal
+        type: image
+        description: "Usada na vitrine. Se ficar vazia, o site usa a foto da primeira cor."
+      - name: cores
+        label: Cores
+        type: object
+        list:
+          min: 1
+          collapsible:
+            collapsed: true
+            summary: "{index}. {nome}"
+        fields:
+          - name: nome
+            label: Nome da cor
+            type: string
+            required: true
+            description: "Ex.: Rosé"
+          - name: hex
+            label: Código da cor
+            type: string
+            required: true
+            pattern:
+              regex: '^#[0-9a-fA-F]{6}$'
+              message: "Use o formato #RRGGBB. Ex.: #E8A0B4"
+            description: "Cor da bolinha no site, no formato #RRGGBB. Ex.: #E8A0B4 (procure \"seletor de cores\" no Google)."
+          - name: foto
+            label: Foto do produto nesta cor
+            type: image
+      - name: tamanhos
+        label: Tamanhos da grade
+        type: select
+        required: true
+        options:
+          multiple: true
+          values: [PP, P, M, G, GG, XG, "Único"]
+      - name: esgotados
+        label: Tamanhos esgotados
+        type: select
+        description: "Marque os tamanhos sem estoque. Eles aparecem riscados no site."
+        options:
+          multiple: true
+          values: [PP, P, M, G, GG, XG, "Único"]
+
+  # ────────────────────────────── CATEGORIAS ──────────────────────────────
+  - name: categorias
+    label: Categorias
+    icon: tags
+    type: file
+    path: data/categorias.json
+    list: true
+    fields:
+      - name: nome
+        label: Nome da categoria
+        type: string
+        required: true
+      - name: id
+        label: Código da categoria
+        type: string
+        required: true
+        pattern:
+          regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
+          message: "Use só letras minúsculas sem acento, números e hífen. Ex.: conjuntos"
+        description: "Precisa ser igual ao código usado na lista de categorias dos produtos (veja o README)."
+      - name: foto
+        label: Foto da categoria
+        type: image
+
+  # ─────────────────────────────── LOJA ───────────────────────────────────
+  - name: loja
+    label: Dados da loja
+    icon: store
+    type: file
+    path: data/loja.json
+    fields:
+      - name: nome
+        label: Nome da loja
+        type: string
+        default: Fada Fit
+      - name: lema
+        label: Frase da marca
+        type: string
+        description: "Ex.: você é o seu padrão"
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+        required: true
+        pattern:
+          regex: '^55[0-9]{10,11}$'
+          message: "Só números, começando com 55 e o DDD. Ex.: 5551999999999"
+        description: "Só números, com 55 (Brasil) e DDD, sem espaços ou traços."
+      - name: instagram
+        label: Usuário do Instagram
+        type: string
+        pattern:
+          regex: '^[A-Za-z0-9._]+$'
+          message: "Só o nome de usuário, sem @ e sem link. Ex.: fadafit_oficial"
+        description: "Só o nome de usuário, sem @. Ex.: fadafit_oficial"
+      - name: minimoPecas
+        label: Pedido mínimo (peças)
+        type: number
+        options:
+          min: 1
+      - name: aviso
+        label: Aviso da faixa no topo
+        type: string
+        description: "Ex.: Vendas somente por atacado · a partir de 10 peças"
+      - name: mostrarPreco
+        label: Mostrar preços no site
+        type: boolean
+        default: true
