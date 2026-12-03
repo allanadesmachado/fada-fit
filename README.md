@@ -74,6 +74,31 @@ Legging com grade P, M, G, GG:
 Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
 **Ordem:** os produtos aparecem no site na mesma ordem da lista. Arraste para reordenar.
 
+### Conjuntos (peças que combinam)
+
+Peças que formam conjunto (ex.: Top Gringa + Short Gringa) continuam sendo **produtos separados**,
+cada um com seu preço, cores e tamanhos. Para o site juntar as peças:
+
+1. Abra cada peça do conjunto e preencha **Nome do conjunto** com o **mesmo nome** em todas.
+   Ex.: `Gringa` no Top Gringa e no Short Gringa. Acentos e maiúsculas não importam.
+2. Salve. Pronto.
+
+O que muda no site:
+
+- **Página do produto:** aparece o quadro **"Complete o conjunto"** com a outra peça, a foto,
+  a cor e o tamanho dela. A outra peça já vem incluída no pedido, na mesma cor e no mesmo tamanho
+  que a cliente escolher (ela pode trocar ou tocar em "remover"). O botão vira
+  **"Pedir o conjunto no WhatsApp"** e a mensagem lista as duas peças com cor e tamanho.
+- **Vitrine:** cada peça mostra "Faz conjunto com…" embaixo do preço.
+- **Página inicial:** a seção **"monte o seu conjunto"** mostra cada conjunto com o preço total.
+  Ela some sozinha se nenhum produto tiver nome de conjunto.
+
+**Desconto no conjunto (opcional):** em **Preço desta peça no conjunto**, coloque o preço da peça
+quando levada junto (ex.: `50` em vez de `55`). O site mostra o total do conjunto com o valor cheio
+riscado. Deixe vazio para não dar desconto.
+
+Para tirar uma peça do conjunto, apague o **Nome do conjunto** dela.
+
 ### Promoção
 
 1. Marque **Selo "Promoção"**.
@@ -180,9 +205,13 @@ Formato de um produto em `data/produtos.json` (tamanhos por cor):
   "cores": [
     { "nome": "Rosé",  "hex": "#C9A3A0", "foto": "", "tamanhos": [], "esgotados": ["P", "GG"] },
     { "nome": "Cinza", "hex": "#8A8A8A", "foto": "", "tamanhos": ["M", "G"], "esgotados": [] }
-  ]
+  ],
+  "conjunto": "Flex", "precoConjunto": null
 }
 ```
+
+`conjunto`: produtos com o mesmo texto (sem diferenciar acento e maiúscula) formam um conjunto.
+`precoConjunto`: preço da peça quando comprada no conjunto; vazio ou maior que `preco` é ignorado.
 
 `tamanhos` vazio (ou ausente) na cor usa a grade do produto. `esgotados` ausente na cor usa o
 `esgotados` do produto, se existir (formato antigo, que continua funcionando).

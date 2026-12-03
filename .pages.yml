@@ -67,6 +67,16 @@ content:
         options:
           min: 0
         description: "Só vale com o selo Promoção marcado. Aparece riscado ao lado do preço atual. Ex.: 169.90"
+      - name: conjunto
+        label: Nome do conjunto (opcional)
+        type: string
+        description: "Para peças que formam conjunto. Escreva o MESMO nome em todas as peças do conjunto (ex.: Gringa no Top Gringa e no Short Gringa). O site junta essas peças e sugere comprar o conjunto. Deixe vazio se a peça não faz conjunto."
+      - name: precoConjunto
+        label: Preço desta peça no conjunto (R$, opcional)
+        type: number
+        options:
+          min: 0
+        description: "Só se quiser dar desconto para quem leva o conjunto completo. Ex.: 50 (em vez de 55). Vazio = mesmo preço da peça."
       - name: descricao
         label: Descrição
         type: text
