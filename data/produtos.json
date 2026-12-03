@@ -1,5 +1,72 @@
 [
   {
+    "id": "macacao-platine",
+    "nome": "Macacão Platinê",
+    "categoria": "macaquinhos",
+    "preco": 140,
+    "descricao": "Macacão de tecido acetinado com brilho, alças finas e costas abertas com recorte. Modelagem que acompanha o corpo, com shortinho na altura da coxa.",
+    "destaque": true,
+    "ativo": true,
+    "foto": "imagens/macacao-platine-marinho-frente.jpg",
+    "enquadramento": {
+      "horizontal": "50",
+      "vertical": "60",
+      "zoom": "1.2"
+    },
+    "cores": [
+      {
+        "nome": "Marinho",
+        "hex": "#2B2F4D",
+        "foto": "imagens/macacao-platine-marinho-frente.jpg",
+        "enquadramento": {
+          "horizontal": "50",
+          "vertical": "60",
+          "zoom": "1.2"
+        },
+        "galeria": [
+          {
+            "foto": "imagens/macacao-platine-marinho-costas.jpg",
+            "enquadramento": {
+              "horizontal": "50",
+              "vertical": "60",
+              "zoom": "1.2"
+            }
+          }
+        ],
+        "tamanhos": [],
+        "esgotados": []
+      },
+      {
+        "nome": "Preto",
+        "hex": "#282627",
+        "foto": "imagens/macacao-platine-cores.jpg",
+        "enquadramento": {
+          "horizontal": "85",
+          "vertical": "40",
+          "zoom": "2.2"
+        },
+        "galeria": [
+          {
+            "foto": "imagens/macacao-platine-cores.jpg",
+            "enquadramento": {
+              "horizontal": "50",
+              "vertical": "50",
+              "zoom": "1"
+            }
+          }
+        ],
+        "tamanhos": [],
+        "esgotados": []
+      }
+    ],
+    "tamanhos": [
+      "P",
+      "M",
+      "G",
+      "GG"
+    ]
+  },
+  {
     "id": "macaquinho-muse-rose",
     "nome": "Macaquinho Muse",
     "categoria": "macaquinhos",

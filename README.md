@@ -42,6 +42,8 @@ em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular
      - nome (ex.: Rosé);
      - código da cor no formato `#RRGGBB` (ex.: `#E8A0B4`);
      - a foto do produto naquela cor;
+     - **Mais fotos desta cor (opcional)**: costas, detalhes etc. Aparecem como miniaturas
+       embaixo da foto, e a cliente toca para trocar;
      - **Tamanhos esgotados nesta cor**: marque os tamanhos que acabaram **só nesta cor**.
        Deixe vazio se a cor tem todos os tamanhos.
      - **Grade diferente só para esta cor (opcional)**: quase sempre fica vazio. Só use se a cor
@@ -80,6 +82,18 @@ Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
   O site gratuito https://squoosh.app reduz o tamanho sem perder qualidade.
 - Dê nomes simples aos arquivos, sem acentos nem espaços. Ex.: `legging-rose-frente.jpg`.
 - Apagar um produto **não** apaga as fotos dele. Para liberar espaço, apague-as em **Media**.
+
+### Enquadramento das fotos
+
+Toda foto (principal, de cada cor, da galeria e das categorias) tem logo abaixo um campo
+**Enquadramento**, com três escolhas simples. Tudo é opcional: vazio = foto centralizada, sem zoom.
+
+- **Posição vertical**: *Topo* mostra mais o rosto; *Base* mostra mais os pés.
+- **Zoom**: aproxima a foto. Use quando a modelo ou a peça aparece pequena.
+- **Posição horizontal**: com zoom, escolhe para qual lado a foto se aproxima.
+  Ex.: numa foto com duas peças no cabide, *Bem à direita* + zoom *Máximo* mostra só a peça da direita.
+
+Salve e confira no site (no celular também). Se cortou demais, diminua o zoom.
 
 ## Categorias
 

@@ -63,6 +63,50 @@ content:
         label: Foto principal
         type: image
         description: "Usada na vitrine. Se ficar vazia, o site usa a foto da primeira cor."
+      - name: enquadramento
+        label: Enquadramento da foto principal
+        type: object
+        description: "Opcional. Escolhe qual parte da foto aparece no quadro do site. Deixe vazio para centralizar sem zoom."
+        fields:
+          - name: vertical
+            label: Posição vertical
+            type: select
+            description: "Mais para cima mostra o topo da foto (rosto); mais para baixo mostra os pés."
+            options:
+              values:
+                - { value: "0", label: "Topo" }
+                - { value: "20", label: "Um pouco acima" }
+                - { value: "40", label: "Levemente acima" }
+                - { value: "50", label: "Centro" }
+                - { value: "60", label: "Levemente abaixo" }
+                - { value: "80", label: "Um pouco abaixo" }
+                - { value: "100", label: "Base" }
+          - name: horizontal
+            label: Posição horizontal
+            type: select
+            description: "Faz efeito quando há zoom. Escolha o lado em que está a peça."
+            options:
+              values:
+                - { value: "0", label: "Esquerda" }
+                - { value: "15", label: "Bem à esquerda" }
+                - { value: "35", label: "Um pouco à esquerda" }
+                - { value: "50", label: "Centro" }
+                - { value: "65", label: "Um pouco à direita" }
+                - { value: "85", label: "Bem à direita" }
+                - { value: "100", label: "Direita" }
+          - name: zoom
+            label: Zoom
+            type: select
+            description: "Aproxima a foto. Útil quando a modelo ou a peça está pequena na foto."
+            options:
+              values:
+                - { value: "1", label: "Sem zoom" }
+                - { value: "1.1", label: "Bem pouco" }
+                - { value: "1.2", label: "Pouco" }
+                - { value: "1.35", label: "Médio" }
+                - { value: "1.5", label: "Bastante" }
+                - { value: "1.8", label: "Muito" }
+                - { value: "2.2", label: "Máximo" }
       - name: tamanhos
         label: Tamanhos da grade
         type: select
@@ -96,6 +140,107 @@ content:
           - name: foto
             label: Foto do produto nesta cor
             type: image
+          - name: enquadramento
+            label: Enquadramento da foto desta cor
+            type: object
+            description: "Opcional. Escolhe qual parte da foto aparece no quadro do site. Deixe vazio para centralizar sem zoom."
+            fields:
+              - name: vertical
+                label: Posição vertical
+                type: select
+                description: "Mais para cima mostra o topo da foto (rosto); mais para baixo mostra os pés."
+                options:
+                  values:
+                    - { value: "0", label: "Topo" }
+                    - { value: "20", label: "Um pouco acima" }
+                    - { value: "40", label: "Levemente acima" }
+                    - { value: "50", label: "Centro" }
+                    - { value: "60", label: "Levemente abaixo" }
+                    - { value: "80", label: "Um pouco abaixo" }
+                    - { value: "100", label: "Base" }
+              - name: horizontal
+                label: Posição horizontal
+                type: select
+                description: "Faz efeito quando há zoom. Escolha o lado em que está a peça."
+                options:
+                  values:
+                    - { value: "0", label: "Esquerda" }
+                    - { value: "15", label: "Bem à esquerda" }
+                    - { value: "35", label: "Um pouco à esquerda" }
+                    - { value: "50", label: "Centro" }
+                    - { value: "65", label: "Um pouco à direita" }
+                    - { value: "85", label: "Bem à direita" }
+                    - { value: "100", label: "Direita" }
+              - name: zoom
+                label: Zoom
+                type: select
+                description: "Aproxima a foto. Útil quando a modelo ou a peça está pequena na foto."
+                options:
+                  values:
+                    - { value: "1", label: "Sem zoom" }
+                    - { value: "1.1", label: "Bem pouco" }
+                    - { value: "1.2", label: "Pouco" }
+                    - { value: "1.35", label: "Médio" }
+                    - { value: "1.5", label: "Bastante" }
+                    - { value: "1.8", label: "Muito" }
+                    - { value: "2.2", label: "Máximo" }
+          - name: galeria
+            label: Mais fotos desta cor (costas, detalhes…)
+            type: object
+            description: "Opcional. Aparecem como miniaturas embaixo da foto, na página do produto."
+            list:
+              collapsible:
+                collapsed: true
+                summary: "Foto {index}"
+            fields:
+              - name: foto
+                label: Foto
+                type: image
+                required: true
+              - name: enquadramento
+                label: Enquadramento
+                type: object
+                description: "Opcional. Escolhe qual parte da foto aparece no quadro do site. Deixe vazio para centralizar sem zoom."
+                fields:
+                  - name: vertical
+                    label: Posição vertical
+                    type: select
+                    description: "Mais para cima mostra o topo da foto (rosto); mais para baixo mostra os pés."
+                    options:
+                      values:
+                        - { value: "0", label: "Topo" }
+                        - { value: "20", label: "Um pouco acima" }
+                        - { value: "40", label: "Levemente acima" }
+                        - { value: "50", label: "Centro" }
+                        - { value: "60", label: "Levemente abaixo" }
+                        - { value: "80", label: "Um pouco abaixo" }
+                        - { value: "100", label: "Base" }
+                  - name: horizontal
+                    label: Posição horizontal
+                    type: select
+                    description: "Faz efeito quando há zoom. Escolha o lado em que está a peça."
+                    options:
+                      values:
+                        - { value: "0", label: "Esquerda" }
+                        - { value: "15", label: "Bem à esquerda" }
+                        - { value: "35", label: "Um pouco à esquerda" }
+                        - { value: "50", label: "Centro" }
+                        - { value: "65", label: "Um pouco à direita" }
+                        - { value: "85", label: "Bem à direita" }
+                        - { value: "100", label: "Direita" }
+                  - name: zoom
+                    label: Zoom
+                    type: select
+                    description: "Aproxima a foto. Útil quando a modelo ou a peça está pequena na foto."
+                    options:
+                      values:
+                        - { value: "1", label: "Sem zoom" }
+                        - { value: "1.1", label: "Bem pouco" }
+                        - { value: "1.2", label: "Pouco" }
+                        - { value: "1.35", label: "Médio" }
+                        - { value: "1.5", label: "Bastante" }
+                        - { value: "1.8", label: "Muito" }
+                        - { value: "2.2", label: "Máximo" }
           - name: esgotados
             label: Tamanhos esgotados nesta cor
             type: select
@@ -134,6 +279,50 @@ content:
       - name: foto
         label: Foto da categoria
         type: image
+      - name: enquadramento
+        label: Enquadramento da foto da categoria
+        type: object
+        description: "Opcional. Escolhe qual parte da foto aparece no quadro do site. Deixe vazio para centralizar sem zoom."
+        fields:
+          - name: vertical
+            label: Posição vertical
+            type: select
+            description: "Mais para cima mostra o topo da foto (rosto); mais para baixo mostra os pés."
+            options:
+              values:
+                - { value: "0", label: "Topo" }
+                - { value: "20", label: "Um pouco acima" }
+                - { value: "40", label: "Levemente acima" }
+                - { value: "50", label: "Centro" }
+                - { value: "60", label: "Levemente abaixo" }
+                - { value: "80", label: "Um pouco abaixo" }
+                - { value: "100", label: "Base" }
+          - name: horizontal
+            label: Posição horizontal
+            type: select
+            description: "Faz efeito quando há zoom. Escolha o lado em que está a peça."
+            options:
+              values:
+                - { value: "0", label: "Esquerda" }
+                - { value: "15", label: "Bem à esquerda" }
+                - { value: "35", label: "Um pouco à esquerda" }
+                - { value: "50", label: "Centro" }
+                - { value: "65", label: "Um pouco à direita" }
+                - { value: "85", label: "Bem à direita" }
+                - { value: "100", label: "Direita" }
+          - name: zoom
+            label: Zoom
+            type: select
+            description: "Aproxima a foto. Útil quando a modelo ou a peça está pequena na foto."
+            options:
+              values:
+                - { value: "1", label: "Sem zoom" }
+                - { value: "1.1", label: "Bem pouco" }
+                - { value: "1.2", label: "Pouco" }
+                - { value: "1.35", label: "Médio" }
+                - { value: "1.5", label: "Bastante" }
+                - { value: "1.8", label: "Muito" }
+                - { value: "2.2", label: "Máximo" }
 
   # ─────────────────────────────── LOJA ───────────────────────────────────
   - name: loja
