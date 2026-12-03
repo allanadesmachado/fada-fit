@@ -13,6 +13,8 @@ e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
 | `data/loja.json`        | WhatsApp, Instagram, pedido mínimo, aviso do topo    |
 | `data/aparencia.json`   | Cores do site (fundo, cabeçalho, textos, botões)     |
 | `imagens/`              | Fotos enviadas pelo painel                           |
+| `editor-de-imagens.html` | Editor para enquadrar e recortar as fotos (veja "Enquadrar e recortar as fotos") |
+| `editor-de-cores.html`  | Editor de cores com prévia ao vivo                   |
 | `.pages.yml`            | Configuração dos formulários do painel (não precisa mexer no dia a dia) |
 
 ## Como entrar no painel
@@ -160,21 +162,64 @@ Não há nada para configurar no painel.
 - Dê nomes simples aos arquivos, sem acentos nem espaços. Ex.: `legging-rose-frente.jpg`.
 - Apagar um produto **não** apaga as fotos dele. Para liberar espaço, apague-as em **Media**.
 
-### Enquadramento das fotos
+### Enquadrar e recortar as fotos (Editor de imagens)
 
-Toda foto (principal, de cada cor, da galeria e das categorias) tem logo abaixo um campo
-**Enquadramento**, com três escolhas simples. Tudo é opcional: vazio = foto centralizada, sem zoom.
+O recorte das fotos é feito num editor visual, arrastando a foto direto na tela:
 
-- **Posição vertical**: *Topo* mostra mais o rosto; *Base* mostra mais os pés.
-- **Zoom**: aproxima a foto. Use quando a modelo ou a peça aparece pequena.
-- **Posição horizontal**: com zoom, escolhe para qual lado a foto se aproxima.
-  Ex.: numa foto com duas peças no cabide, *Bem à direita* + zoom *Máximo* mostra só a peça da direita.
+**`https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html`**
+(é o endereço do site trocando `fada-fit.html` por `editor-de-imagens.html`; o link também
+aparece embaixo de cada campo de foto no painel)
 
-Salve e confira no site (no celular também). Se cortou demais, diminua o zoom.
+**Primeira vez neste aparelho: conectar ao GitHub** (uma vez só)
 
-> **Foto das cores no cabide:** quando uma cor ainda não tem foto no corpo, use a foto do
-> cabide **inteira**, com todas as cores à mostra: Posição *Centro* e Zoom *Sem zoom*.
-> Não aproxime só na peça daquela cor.
+1. No editor, toque em **Conectar para salvar** e depois em **Criar token no GitHub**.
+   O nome, a validade (1 ano) e a permissão já vêm preenchidos.
+2. Em **Repository access**, escolha **Only select repositories** e marque **fada-fit**.
+3. Confira se está **Contents: Read and write** e clique em **Generate token**.
+4. Copie o código (começa com `github_pat_`), cole no editor e toque em **Conectar**.
+
+O token fica guardado só no navegador deste aparelho e só é usado para falar com o GitHub.
+Não compartilhe esse código. Em aparelho de outra pessoa, desmarque **Lembrar neste aparelho**.
+Quando o token vencer (depois de 1 ano), o editor avisa: é só desconectar e criar outro.
+
+**Enquadrar uma foto**
+
+1. Abra o editor. Aparecem todos os produtos, cada um com todas as suas fotos
+   (principal, de cada cor e as "mais fotos"). A aba **Categorias** tem as fotos das categorias.
+2. Toque na foto (ou em **Enquadrar**). Abre o editor em tela cheia:
+   - **Arraste a foto** com o dedo ou o mouse para escolher o que aparece dentro da moldura;
+   - **Puxe os cantos da moldura** para recortar mais perto. Ao soltar, a moldura volta ao
+     tamanho cheio e mostra o recorte ampliado;
+   - **Zoom**: botões **−** e **+**, rodinha do mouse ou pinça com dois dedos no celular;
+   - ao lado (no celular, embaixo) aparece a **prévia do card da loja**, da miniatura da página
+     do produto e do carrinho, mudando na hora.
+3. **Confirmar** salva no site. **Cancelar** fecha sem mudar nada. **Redefinir** volta a foto
+   para o centro, sem zoom.
+4. Em 1 a 3 minutos o site mostra o novo enquadramento.
+
+Cada foto tem o seu enquadramento. Quando a mesma foto é usada em dois lugares do produto
+(ex.: foto principal e foto da cor), a opção **Usar este enquadramento em todos os lugares deste
+produto que usam esta mesma foto** (já marcada) aplica o mesmo recorte em todos eles.
+
+**Foto nova direto no editor:** **Trocar foto** (ou **Enviar foto** onde ainda não tem) e
+**+ Adicionar foto · Cor …** abrem a foto escolhida no editor de recorte. Ao confirmar, a foto é
+enviada para a pasta `imagens/` e o recorte é salvo junto. Fotos enviadas pelo painel também
+podem ser enquadradas depois no editor.
+
+**O arquivo original da foto nunca é alterado.** O editor guarda só o recorte (posição e zoom)
+no produto, e o site aplica esse recorte ao mostrar a foto. Dá para refazer quantas vezes quiser.
+
+O formato da moldura é o mesmo do site: 4:5 para produtos e 3:4 para categorias.
+Sem conexão com o GitHub, o editor guarda os enquadramentos neste aparelho e mostra o aviso
+"alterações ainda não foram salvas no site" até você conectar.
+
+> **Foto das cores no cabide:** quando uma cor ainda não tem foto no corpo, deixe a foto do
+> cabide **inteira**, com todas as cores à mostra (toque em **Redefinir**). Não aproxime só na
+> peça daquela cor.
+
+> **Por que o recorte não fica dentro do painel?** O Pages CMS não permite colocar um editor de
+> imagem nem prévia dentro do formulário. Por isso o recorte fica no Editor de imagens, e os
+> números do recorte ficam escondidos no painel (campo "enquadramento"), sem precisar mexer.
 
 ## Categorias
 
@@ -309,3 +354,21 @@ Editor de cores: `editor-de-cores.html` carrega `fada-fit.html?previa` num ifram
 `?previa` o site ignora `data/aparencia.json` e o `localStorage` e aplica as cores recebidas por
 `postMessage` (`{tipo:'fadafit-cores', cores}`, mesma origem), chamando `aplicarAparencia`.
 O rascunho do editor fica no `localStorage` (`fadafit-editor-cores`).
+
+Editor de imagens: `editor-de-imagens.html` lê `data/produtos.json` e `data/categorias.json`
+(pela API do GitHub quando conectado, para pegar a versão mais nova) e grava pela API de
+conteúdo (`PUT /repos/{dono}/{repo}/contents/...`, branch `main`) com um token fine-grained
+(Contents: read and write) que a usuária cola na página; o token fica no `localStorage`
+(`fadafit-editor-imagens-token`) ou só na sessão, e a página tem CSP limitando conexões a
+`api.github.com`. Cada gravação relê o arquivo e aplica só a mudança daquela foto (não
+sobrescreve o que foi editado no painel ao mesmo tempo). Alterações feitas sem conexão ficam
+em `fadafit-editor-imagens-pendentes`.
+
+O recorte é guardado no campo `enquadramento` de cada foto: `{ "horizontal": 0–100,
+"vertical": 0–100, "zoom": 1–6 }` (números). O site aplica `object-fit:cover`,
+`object-position: horizontal% vertical%` e `transform: scale(zoom)` com `transform-origin` no
+mesmo ponto (função `enq`). O editor converte o retângulo de recorte (x, y, largura, altura em
+frações da foto) para esses números: com `vw = min(1, A·H/W)` (A = formato do quadro),
+`zoom = vw / largura` e `horizontal = x / (1 − largura) · 100` (idem vertical). Para quadros no
+mesmo formato A, o resultado é idêntico ao que se vê no editor. No `.pages.yml` esses campos são
+`number` com `hidden: true` (o Pages CMS mantém o valor ao salvar).
