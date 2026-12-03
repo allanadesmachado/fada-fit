@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Editor de cores · Fada Fit</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <!--
   EDITOR DE CORES DA FADA FIT
-  Página de apoio para escolher as cores do site vendo o resultado na hora.
-  Ela NÃO salva nada no site: no fim, copie os códigos e cole no painel
-  (Pages CMS > Aparência do site). Não aparece no menu do site nem no Google.
-  Endereço: .../editor-de-cores.html
+  Página para escolher as cores do site vendo o resultado na hora.
+  Aparece dentro do Painel da loja (painel.html, aba "Cores do site"), onde o botão
+  "Salvar no site" grava as cores direto em data/aparencia.json (mesma chave de acesso
+  do painel, veja painel/github.js). Também dá para copiar os códigos e colar no
+  Pages CMS > Aparência do site. Não aparece no menu do site nem no Google.
+  Endereço: .../editor-de-cores.html (dentro do painel: ...?painel)
 -->
 <style>
 :root{--ink:#1d1a1b;--muted:#6f6668;--line:#e8e1e1;--bg:#faf6f5;--card:#fff;--rose:#C9A3A0;--wine:#5E1A28;--ok:#2f7a4f;--warn:#a5562a;
@@ -54,6 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .acoes{position:sticky;bottom:-40px;background:linear-gradient(transparent,#fff 18px);padding:22px 0 0;margin-top:8px}
 .btn{display:block;width:100%;border:0;border-radius:10px;padding:14px 16px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 .btn-p{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
 .btn-s{background:transparent;border:1px solid var(--line);margin-top:8px}
 .passos{margin:16px 0 0;padding:14px 16px;background:var(--bg);border-radius:12px;color:var(--muted);font-size:13px}
 .passos ol{margin:6px 0 0;padding-left:18px}
@@ -90,7 +95,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <aside class="painel">
     <div class="topo">
       <h1>Editor de <em>cores</em></h1>
-      <p>Escolha as cores e veja o site mudar na hora. Nada é salvo aqui: no fim, copie os códigos e cole no painel.</p>
+      <p>Escolha as cores e veja o site mudar na hora. Quando gostar, toque em Salvar no site.</p>
     </div>
 
     <div class="rot">Começar de uma paleta</div>
@@ -100,18 +105,17 @@ button{font:inherit;color:inherit;cursor:pointer}
     <div id="campos"></div>
 
     <div class="acoes">
-      <button class="btn btn-p" id="copiar">Copiar todas as cores</button>
+      <button class="btn btn-p" id="salvar">Salvar no site</button>
       <button class="btn btn-s" id="atuais">Voltar às cores que estão no site</button>
     </div>
 
     <div class="passos">
       <b>Como salvar no site</b>
-      <ol>
-        <li>Toque em <b>Copiar</b> ao lado de cada cor (ou em <b>Copiar todas</b>).</li>
-        <li>Abra o painel em <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a> e entre em <b>Aparência do site</b>.</li>
-        <li>Cole cada código no campo de mesmo nome. Onde aparecer "vazio", apague o campo.</li>
-        <li>Clique em <b>Save</b>. Em 1 a 3 minutos o site muda.</li>
+      <ol id="passos-painel">
+        <li>Toque em <b>Salvar no site</b>. Na primeira vez neste aparelho, o painel pede para conectar ao GitHub (uma vez só).</li>
+        <li>Em 1 a 3 minutos o site muda.</li>
       </ol>
+      <p style="margin:10px 0 0">Prefere o Pages CMS? <a href="#" id="copiar">Copie todas as cores</a> (ou use <b>Copiar</b> ao lado de cada uma) e cole em <a href="https://app.pagescms.org" target="_blank" rel="noopener">app.pagescms.org</a> &gt; <b>Aparência do site</b>. Onde aparecer "vazio", apague o campo.</p>
     </div>
   </aside>
 
@@ -137,6 +141,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="painel/github.js"></script>
 <script>
 /* Os 7 campos são os mesmos do painel (Aparência do site / data/aparencia.json).
    "original" é a cor que o site usa quando o campo fica vazio. */
@@ -233,14 +238,33 @@ $('#paletas').onclick=e=>{const b=e.target.closest('[data-pal]');if(!b)return;co
 
 /* Copiar */
 function textoTudo(){return 'Cores do site Fada Fit (colar em Aparência do site):\n'+CAMPOS.map(c=>c.nome+': '+(cores[c.k]||'(deixar vazio)')).join('\n')}
-$('#copiar').onclick=()=>copiar(textoTudo(),'Cores copiadas. Cole numa nota para consultar enquanto preenche o painel.');
+$('#copiar').onclick=e=>{e.preventDefault();copiar(textoTudo(),'Cores copiadas. Cole numa nota para consultar enquanto preenche o Pages CMS.')};
+
+/* Salvar direto no site (data/aparencia.json), com a chave de acesso do painel */
+const NO_PAINEL=/[?&]painel(=|&|$)/.test(location.search)&&window.parent!==window;
+const GH=window.FadaGH;
+let salvandoCores=false,salvarDepois=false;
+function desenharSalvar(){const b=$('#salvar');b.textContent=salvandoCores?'Salvando…':GH.token?'Salvar no site':NO_PAINEL?'Conectar e salvar no site':'Abrir no painel para salvar';b.disabled=salvandoCores}
+$('#salvar').onclick=async()=>{
+  if(salvandoCores)return;
+  if(!GH.token){if(NO_PAINEL){salvarDepois=true;window.parent.postMessage({tipo:'fadafit-conectar'},location.origin)}else location.href='painel.html#aparencia';return}
+  salvandoCores=true;desenharSalvar();
+  try{
+    const novas={};CAMPOS.forEach(c=>novas[c.k]=cores[c.k]||'');
+    await GH.commit({mensagem:'Cores do site atualizadas pelo painel',json:[{caminho:'data/aparencia.json',mudar(j){Object.assign(j,novas)}}]});
+    doSite={...novas};try{localStorage.removeItem('fadafit-editor-cores')}catch(e){}
+    desenhar();aviso('Salvo! O site muda em 1 a 3 minutos.');
+  }catch(e){aviso(GH.mensagemErro(e))}
+  finally{salvandoCores=false;desenharSalvar()}
+};
+desenharSalvar();
 $('#atuais').onclick=()=>{cores={...doSite};desenhar();aviso('De volta às cores que estão no site agora')};
 function copiar(txt,msg){
   const ok=()=>aviso(msg),falha=()=>{const t=document.createElement('textarea');t.value=txt;t.setAttribute('readonly','');t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();try{document.execCommand('copy');ok()}catch(e){prompt('Copie o texto abaixo:',txt)}t.remove()};
   if(!txt){aviso(msg);return}
   if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(txt).then(ok,falha);else falha();
 }
-let tt;function aviso(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600)}
+let tt;function aviso(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),m.length>70?6000:2600)}
 
 /* Páginas da prévia */
 let PRODUTO='',CATEGORIA='';
@@ -257,6 +281,7 @@ $('#telas').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;$('#mo
 addEventListener('message',e=>{
   if(e.origin!==location.origin||!e.data)return;
   if(e.data.tipo==='fadafit-previa-pronta')enviar();
+  if(e.data.tipo==='fadafit-conexao'){GH.recarregar();desenharSalvar();if(GH.token&&salvarDepois){salvarDepois=false;$('#salvar').click()}}
   if(e.data.tipo==='fadafit-pagina'){const h=e.data.hash||'';marcarPagina(h.startsWith('#p-')?'produto':h.startsWith('#c-')?'categoria':h==='#carrinho'?'carrinho':'inicio')}
 });
 site.addEventListener('load',enviar);

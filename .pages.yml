@@ -21,7 +21,7 @@ content:
         label: Nome do produto
         type: string
         required: true
-        description: "Ex.: Legging Cintura Alta Rosé"
+        description: "Ex.: Legging Cintura Alta Rosé. Dica: no Painel da loja dá para cadastrar o produto, enviar as fotos e recortar tudo na mesma tela: https://allanadesmachado.github.io/fada-fit/painel.html"
       - name: id
         label: Código do produto (endereço da página)
         type: string
@@ -83,12 +83,12 @@ content:
       - name: foto
         label: Foto principal
         type: image
-        description: "Usada na vitrine. Se ficar vazia, o site usa a foto da primeira cor. Para recortar e enquadrar esta foto, use o Editor de imagens: https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html"
+        description: "Usada na vitrine. Se ficar vazia, o site usa a foto da primeira cor. Para enviar e recortar fotos vendo como fica na loja, use o Painel da loja: https://allanadesmachado.github.io/fada-fit/painel.html"
       - name: enquadramento
         label: Enquadramento da foto principal
         type: object
         hidden: true
-        description: "Preenchido sozinho pelo Editor de imagens (recorte da foto). Não aparece no painel."
+        description: "Preenchido sozinho pelo recorte do Painel da loja. Não aparece aqui."
         fields:
           - { name: horizontal, label: "Posição horizontal (%)", type: number }
           - { name: vertical, label: "Posição vertical (%)", type: number }
@@ -126,12 +126,12 @@ content:
           - name: foto
             label: Foto do produto nesta cor
             type: image
-            description: "Opcional. Todas as fotos da peça aparecem sempre na página, qualquer que seja a cor escolhida. A cor só muda o que vai para o pedido. Para recortar e enquadrar esta foto, use o Editor de imagens: https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html"
+            description: "Opcional. Todas as fotos da peça aparecem sempre na página, qualquer que seja a cor escolhida. A cor só muda o que vai para o pedido. Para enviar e recortar fotos vendo como fica na loja, use o Painel da loja: https://allanadesmachado.github.io/fada-fit/painel.html"
           - name: enquadramento
             label: Enquadramento da foto desta cor
             type: object
             hidden: true
-            description: "Preenchido sozinho pelo Editor de imagens (recorte da foto). Não aparece no painel."
+            description: "Preenchido sozinho pelo recorte do Painel da loja. Não aparece aqui."
             fields:
               - { name: horizontal, label: "Posição horizontal (%)", type: number }
               - { name: vertical, label: "Posição vertical (%)", type: number }
@@ -149,12 +149,12 @@ content:
                 label: Foto
                 type: image
                 required: true
-                description: "Para recortar e enquadrar esta foto, use o Editor de imagens: https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html"
+                description: "Para enviar e recortar fotos vendo como fica na loja, use o Painel da loja: https://allanadesmachado.github.io/fada-fit/painel.html"
               - name: enquadramento
                 label: Enquadramento
                 type: object
                 hidden: true
-                description: "Preenchido sozinho pelo Editor de imagens (recorte da foto). Não aparece no painel."
+                description: "Preenchido sozinho pelo recorte do Painel da loja. Não aparece aqui."
                 fields:
                   - { name: horizontal, label: "Posição horizontal (%)", type: number }
                   - { name: vertical, label: "Posição vertical (%)", type: number }
@@ -202,12 +202,12 @@ content:
       - name: foto
         label: Foto da categoria
         type: image
-        description: "Para recortar e enquadrar esta foto, use o Editor de imagens: https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html"
+        description: "Para enviar e recortar fotos vendo como fica na loja, use o Painel da loja: https://allanadesmachado.github.io/fada-fit/painel.html"
       - name: enquadramento
         label: Enquadramento da foto da categoria
         type: object
         hidden: true
-        description: "Preenchido sozinho pelo Editor de imagens (recorte da foto). Não aparece no painel."
+        description: "Preenchido sozinho pelo recorte do Painel da loja. Não aparece aqui."
         fields:
           - { name: horizontal, label: "Posição horizontal (%)", type: number }
           - { name: vertical, label: "Posição vertical (%)", type: number }
@@ -225,7 +225,7 @@ content:
         pattern:
           regex: '^(#[0-9a-fA-F]{6})?$'
           message: "Use o formato #RRGGBB (ex.: #F8ECEB) ou deixe vazio para a cor original."
-        description: "Fundo das páginas. Original: #FFFFFF (branco). Vazio = cor original. Dica: cores claras deixam as fotos e os textos mais legíveis."
+        description: "Fundo das páginas. Original: #FFFFFF (branco). Vazio = cor original. Dica: cores claras deixam as fotos e os textos mais legíveis. Para escolher as cores vendo o site mudar na hora e salvar direto, use o Painel da loja > Cores do site: https://allanadesmachado.github.io/fada-fit/painel.html#aparencia"
       - name: cabecalho
         label: Cor de fundo do cabeçalho
         type: string

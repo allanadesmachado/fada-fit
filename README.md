@@ -2,7 +2,11 @@
 
 Site institucional e catálogo de atacado da Fada Fit, publicado pelo GitHub Pages.
 Os produtos, as categorias e os dados da loja ficam em arquivos simples na pasta `data/`
-e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
+e são editados sem precisar programar, de dois jeitos que gravam nos mesmos arquivos:
+
+- **Painel da loja** (`painel.html`, recomendado): produto, fotos, recorte das fotos e cores
+  na mesma tela, com prévia de como fica na loja. Veja "Painel da loja" logo abaixo.
+- **Pages CMS** (app.pagescms.org): o painel de formulários que já existia. Continua funcionando.
 
 ## Onde fica cada coisa
 
@@ -13,11 +17,77 @@ e são editados por um painel visual, o **Pages CMS**, sem precisar programar.
 | `data/loja.json`        | WhatsApp, Instagram, pedido mínimo, aviso do topo    |
 | `data/aparencia.json`   | Cores do site (fundo, cabeçalho, textos, botões)     |
 | `imagens/`              | Fotos enviadas pelo painel                           |
-| `editor-de-imagens.html` | Editor para enquadrar e recortar as fotos (veja "Enquadrar e recortar as fotos") |
-| `editor-de-cores.html`  | Editor de cores com prévia ao vivo                   |
+| `painel.html` e `painel/` | Painel da loja: produtos, fotos com recorte, categorias, cores e dados da loja |
+| `editor-de-cores.html`  | Editor de cores com prévia ao vivo (aparece dentro do painel, em "Cores do site") |
+| `editor-de-imagens.html` | Endereço antigo do editor de imagens: agora abre o Painel da loja |
 | `.pages.yml`            | Configuração dos formulários do painel (não precisa mexer no dia a dia) |
 
-## Como entrar no painel
+## Painel da loja (produtos, fotos e cores na mesma tela)
+
+**`https://allanadesmachado.github.io/fada-fit/painel.html`**
+(é o endereço do site trocando `fada-fit.html` por `painel.html`. Salve nos favoritos do celular.
+O link também aparece no Pages CMS, embaixo do nome do produto e dos campos de foto.)
+
+No topo ficam as abas **Produtos**, **Categorias**, **Cores do site** e **Dados da loja**.
+
+**Primeira vez neste aparelho: conectar ao GitHub** (uma vez só)
+
+1. Toque em **Conectar para salvar** e depois em **Criar chave no GitHub**.
+   O nome, a validade (1 ano) e a permissão já vêm preenchidos.
+2. Em **Repository access**, escolha **Only select repositories** e marque **fada-fit**.
+3. Confira se está **Contents: Read and write** e clique em **Generate token**.
+4. Copie o código (começa com `github_pat_`), cole no painel e toque em **Conectar**.
+
+A chave fica guardada só no navegador deste aparelho e só é usada para falar com o GitHub.
+Não compartilhe esse código. Em aparelho de outra pessoa, desmarque **Lembrar neste aparelho**.
+Quando a chave vencer (depois de 1 ano), o painel avisa: é só desconectar e criar outra.
+Quem já tinha conectado o antigo Editor de imagens não precisa conectar de novo.
+
+**Cadastrar ou editar um produto**
+
+1. Em **Produtos**, toque em **+ Novo produto** ou no produto que quer mudar.
+2. Preencha nome, descrição, preço, tamanhos da grade e as cores. Os campos são os mesmos do
+   Pages CMS (explicados em "Cadastrar um produto", abaixo). O código do produto é criado sozinho
+   a partir do nome (fica em **Opções avançadas**).
+3. **Fotos, na mesma tela:** toque no quadro da foto (ou arraste a foto do computador para ele).
+   A foto abre direto no recorte em tela cheia:
+   - **arraste a foto** para escolher o que aparece na moldura;
+   - **puxe os cantos da moldura** para recortar mais perto;
+   - **zoom** com os botões **−** e **+**, a rodinha do mouse ou pinça com dois dedos;
+   - ao lado (no celular, embaixo) aparece a **prévia do card da loja**, da miniatura e do carrinho.
+
+   Toque em **Confirmar**. Depois, **Recortar** refaz o recorte, **Trocar** troca a foto e
+   o **×** tira a foto. Em cada cor, **Adicionar fotos** aceita várias fotos de uma vez
+   (costas, detalhes…): o recorte abre para uma de cada vez.
+4. **Cores:** em cada cor, toque no quadradinho para escolher a cor da bolinha num seletor
+   (ou cole o código `#RRGGBB`). Marque ali mesmo os tamanhos esgotados daquela cor.
+5. Toque em **Salvar**. As fotos novas e o produto são gravados juntos. Em 1 a 3 minutos o
+   site mostra tudo. Até salvar, a barra de baixo avisa "Alterações ainda não salvas".
+
+- Todas as fotos do produto aparecem na página dele, qualquer que seja a cor escolhida.
+- Fotos muito grandes (mais de 2000 px ou 1,5 MB) são reduzidas automaticamente antes de enviar,
+  para o site carregar rápido no celular. A foto original não é alterada pelo recorte: o painel
+  guarda só a posição e o zoom, e dá para refazer quantas vezes quiser.
+- **Excluir** (no fim do produto) pede um segundo toque para confirmar. As fotos continuam
+  guardadas na pasta `imagens/`.
+- Se o mesmo produto foi alterado no Pages CMS enquanto ele estava aberto no painel, o painel
+  avisa antes de gravar por cima.
+
+**Categorias:** muda nome, foto (com o mesmo recorte, formato 3:4) e palavras de cada categoria.
+Criar ou apagar categorias continua sendo pelo Pages CMS (veja "Categorias").
+
+**Cores do site:** é o editor de cores com prévia ao vivo (veja "Aparência do site"), agora com
+o botão **Salvar no site**, que grava as cores direto.
+
+**Dados da loja:** WhatsApp, Instagram, pedido mínimo, aviso do topo e mostrar preços.
+
+> **Por que não fica tudo dentro do Pages CMS?** A versão gratuita do Pages CMS
+> (app.pagescms.org) não aceita campos próprios (como um recorte de foto ou um seletor de cores
+> com prévia): isso só funciona instalando o Pages CMS num servidor próprio. Os botões de ação
+> do Pages CMS só rodam tarefas automáticas no GitHub, não abrem outra tela. Por isso o
+> painel da loja é uma página do próprio site, e o Pages CMS mostra o link para ele.
+
+## Como entrar no Pages CMS
 
 1. Acesse **https://app.pagescms.org** e clique em **Sign in with GitHub**.
 2. Na primeira vez, autorize o Pages CMS a acessar o repositório `fada-fit`.
@@ -162,64 +232,20 @@ Não há nada para configurar no painel.
 - Dê nomes simples aos arquivos, sem acentos nem espaços. Ex.: `legging-rose-frente.jpg`.
 - Apagar um produto **não** apaga as fotos dele. Para liberar espaço, apague-as em **Media**.
 
-### Enquadrar e recortar as fotos (Editor de imagens)
+### Enquadrar e recortar as fotos
 
-O recorte das fotos é feito num editor visual, arrastando a foto direto na tela:
+O recorte é feito no **Painel da loja** (veja "Painel da loja" no começo deste guia): toque na
+foto do produto ou da categoria, arraste, ajuste os cantos e o zoom e confirme. Cada foto tem o
+seu recorte. Quando a mesma foto é usada em dois lugares do produto (ex.: vitrine e foto da cor),
+a opção **Usar este enquadramento em todos os lugares deste produto que usam esta mesma foto**
+(já marcada) aplica o mesmo recorte em todos eles.
 
-**`https://allanadesmachado.github.io/fada-fit/editor-de-imagens.html`**
-(é o endereço do site trocando `fada-fit.html` por `editor-de-imagens.html`; o link também
-aparece embaixo de cada campo de foto no painel)
-
-**Primeira vez neste aparelho: conectar ao GitHub** (uma vez só)
-
-1. No editor, toque em **Conectar para salvar** e depois em **Criar token no GitHub**.
-   O nome, a validade (1 ano) e a permissão já vêm preenchidos.
-2. Em **Repository access**, escolha **Only select repositories** e marque **fada-fit**.
-3. Confira se está **Contents: Read and write** e clique em **Generate token**.
-4. Copie o código (começa com `github_pat_`), cole no editor e toque em **Conectar**.
-
-O token fica guardado só no navegador deste aparelho e só é usado para falar com o GitHub.
-Não compartilhe esse código. Em aparelho de outra pessoa, desmarque **Lembrar neste aparelho**.
-Quando o token vencer (depois de 1 ano), o editor avisa: é só desconectar e criar outro.
-
-**Enquadrar uma foto**
-
-1. Abra o editor. Aparecem todos os produtos, cada um com todas as suas fotos
-   (principal, de cada cor e as "mais fotos"). A aba **Categorias** tem as fotos das categorias.
-2. Toque na foto (ou em **Enquadrar**). Abre o editor em tela cheia:
-   - **Arraste a foto** com o dedo ou o mouse para escolher o que aparece dentro da moldura;
-   - **Puxe os cantos da moldura** para recortar mais perto. Ao soltar, a moldura volta ao
-     tamanho cheio e mostra o recorte ampliado;
-   - **Zoom**: botões **−** e **+**, rodinha do mouse ou pinça com dois dedos no celular;
-   - ao lado (no celular, embaixo) aparece a **prévia do card da loja**, da miniatura da página
-     do produto e do carrinho, mudando na hora.
-3. **Confirmar** salva no site. **Cancelar** fecha sem mudar nada. **Redefinir** volta a foto
-   para o centro, sem zoom.
-4. Em 1 a 3 minutos o site mostra o novo enquadramento.
-
-Cada foto tem o seu enquadramento. Quando a mesma foto é usada em dois lugares do produto
-(ex.: foto principal e foto da cor), a opção **Usar este enquadramento em todos os lugares deste
-produto que usam esta mesma foto** (já marcada) aplica o mesmo recorte em todos eles.
-
-**Foto nova direto no editor:** **Trocar foto** (ou **Enviar foto** onde ainda não tem) e
-**+ Adicionar foto · Cor …** abrem a foto escolhida no editor de recorte. Ao confirmar, a foto é
-enviada para a pasta `imagens/` e o recorte é salvo junto. Fotos enviadas pelo painel também
-podem ser enquadradas depois no editor.
-
-**O arquivo original da foto nunca é alterado.** O editor guarda só o recorte (posição e zoom)
-no produto, e o site aplica esse recorte ao mostrar a foto. Dá para refazer quantas vezes quiser.
-
-O formato da moldura é o mesmo do site: 4:5 para produtos e 3:4 para categorias.
-Sem conexão com o GitHub, o editor guarda os enquadramentos neste aparelho e mostra o aviso
-"alterações ainda não foram salvas no site" até você conectar.
+Fotos enviadas pelo Pages CMS também podem ser recortadas depois no painel. No Pages CMS os
+números do recorte ficam escondidos (campo "enquadramento"), sem precisar mexer.
 
 > **Foto das cores no cabide:** quando uma cor ainda não tem foto no corpo, deixe a foto do
-> cabide **inteira**, com todas as cores à mostra (toque em **Redefinir**). Não aproxime só na
-> peça daquela cor.
-
-> **Por que o recorte não fica dentro do painel?** O Pages CMS não permite colocar um editor de
-> imagem nem prévia dentro do formulário. Por isso o recorte fica no Editor de imagens, e os
-> números do recorte ficam escondidos no painel (campo "enquadramento"), sem precisar mexer.
+> cabide **inteira**, com todas as cores à mostra (toque em **Redefinir** no recorte). Não
+> aproxime só na peça daquela cor.
 
 ## Categorias
 
@@ -248,10 +274,9 @@ dos dois lugares acima.
 
 ### Editor de cores com prévia ao vivo
 
-Para escolher as cores **vendo o site mudar na hora**, abra o editor de cores:
-
-**`https://allanadesmachado.github.io/fada-fit/editor-de-cores.html`**
-(é o endereço do site trocando `fada-fit.html` por `editor-de-cores.html`)
+Para escolher as cores **vendo o site mudar na hora**, abra o **Painel da loja** na aba
+**Cores do site** (`painel.html#aparencia`). O editor também abre sozinho em
+`editor-de-cores.html`.
 
 - À esquerda (no celular, embaixo) ficam as 7 cores. Toque no quadradinho para abrir o seletor
   de cores ou digite o código `#RRGGBB`. A prévia do site muda na hora.
@@ -260,19 +285,19 @@ Para escolher as cores **vendo o site mudar na hora**, abra o editor de cores:
 - **Começar de uma paleta**: aplica um conjunto pronto de cores para você ajustar depois.
 - **Original** deixa o campo vazio (volta à cor da marca).
 - Se um texto ficar ilegível, aparece um aviso dizendo que o site vai usá-lo em preto ou branco.
-- O editor **não salva nada no site**. Quando gostar do resultado:
-  1. Toque em **Copiar** ao lado de cada cor (ou em **Copiar todas as cores**).
-  2. Abra o painel, entre em **Aparência do site** e cole cada código no campo de mesmo nome.
-     Onde o editor disser "vazio", apague o campo.
-  3. Clique em **Save**. Em 1 a 3 minutos o site muda.
+- Quando gostar do resultado, toque em **Salvar no site**. Em 1 a 3 minutos o site muda.
+  (Usa a mesma conexão com o GitHub do painel. Na primeira vez, o painel pede para conectar.)
+- Prefere o Pages CMS? Toque em **Copiar** ao lado de cada cor (ou em **Copie todas as cores**),
+  abra **Aparência do site** no Pages CMS e cole cada código no campo de mesmo nome. Onde o
+  editor disser "vazio", apague o campo. Clique em **Save**.
 - As escolhas ficam guardadas no seu navegador: se fechar a aba, o editor abre de onde parou.
   **Voltar às cores que estão no site** desfaz tudo e mostra as cores salvas no painel.
 - O editor não aparece no menu do site nem no Google.
 
-> **Por que a prévia não fica dentro do painel?** O Pages CMS (versão hospedada em
+> **Por que a prévia não fica dentro do Pages CMS?** O Pages CMS (versão hospedada em
 > app.pagescms.org) não permite colocar uma prévia do site dentro do formulário, nem tem um
 > campo próprio de seletor de cores: isso só é possível instalando o Pages CMS num servidor
-> próprio, com programação. Por isso a prévia fica nesta página separada do site.
+> próprio, com programação. Por isso a prévia fica no Painel da loja, que é uma página do site.
 
 ### Campos no painel
 
@@ -355,14 +380,20 @@ Editor de cores: `editor-de-cores.html` carrega `fada-fit.html?previa` num ifram
 `postMessage` (`{tipo:'fadafit-cores', cores}`, mesma origem), chamando `aplicarAparencia`.
 O rascunho do editor fica no `localStorage` (`fadafit-editor-cores`).
 
-Editor de imagens: `editor-de-imagens.html` lê `data/produtos.json` e `data/categorias.json`
-(pela API do GitHub quando conectado, para pegar a versão mais nova) e grava pela API de
-conteúdo (`PUT /repos/{dono}/{repo}/contents/...`, branch `main`) com um token fine-grained
-(Contents: read and write) que a usuária cola na página; o token fica no `localStorage`
-(`fadafit-editor-imagens-token`) ou só na sessão, e a página tem CSP limitando conexões a
-`api.github.com`. Cada gravação relê o arquivo e aplica só a mudança daquela foto (não
-sobrescreve o que foi editado no painel ao mesmo tempo). Alterações feitas sem conexão ficam
-em `fadafit-editor-imagens-pendentes`.
+Painel da loja: `painel.html` (telas em `painel/painel.js`, visual em `painel/painel.css`)
+lê `data/*.json` (pela API do GitHub quando conectado, para pegar a versão mais nova) e grava
+com `painel/github.js`, que também é usado pelo `editor-de-cores.html`. Cada "Salvar" vira um
+único commit na branch `main` pela Git Data API (blobs das fotos novas → tree → commit →
+`PATCH refs/heads/main` sem force); antes de montar a tree o arquivo JSON é relido no commit
+mais novo e só o item editado é trocado (produto pelo `id`, categorias campo a campo, loja e
+aparência por `Object.assign`). Se a branch andou no meio, tenta de novo. Ao salvar um produto
+que mudou no repositório desde que foi aberto, pede confirmação. O token fine-grained
+(Contents: read and write) fica no `localStorage` (`fadafit-painel-token`; a chave antiga
+`fadafit-editor-imagens-token` ainda é lida) ou só na sessão, e as páginas têm CSP limitando
+conexões a `api.github.com`. Fotos acima de 2000 px ou 1,5 MB são reduzidas no navegador (JPEG
+86%) antes do envio. `editor-de-imagens.html` só redireciona para o painel. Dentro do painel o
+editor de cores abre como `editor-de-cores.html?painel` e pede a conexão ao painel por
+`postMessage` (`fadafit-conectar` / `fadafit-conexao`).
 
 O recorte é guardado no campo `enquadramento` de cada foto: `{ "horizontal": 0–100,
 "vertical": 0–100, "zoom": 1–6 }` (números). O site aplica `object-fit:cover`,

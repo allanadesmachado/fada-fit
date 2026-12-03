@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' blob: data: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Painel da loja · Fada Fit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel/painel.css">
+<!--
+  PAINEL DA LOJA FADA FIT
+  Cadastro de produtos com fotos, recorte das fotos e cores, tudo na mesma tela.
+  - Grava nos mesmos arquivos que o Pages CMS (data/*.json e imagens/), então os dois
+    continuam funcionando juntos: dá para usar um ou outro.
+  - Para gravar, usa a API do GitHub com uma chave (token) que a dona do site cria e
+    cola aqui uma vez. A chave fica só no navegador do aparelho.
+  - Não aparece no menu do site nem no Google. Endereço: .../painel.html
+  Código: painel/github.js (gravação), painel/painel.js (telas), painel/painel.css (visual).
+-->
+</head>
+<body>
+<header class="topo">
+ <div class="wrap">
+  <div><h1>Painel da <em>loja</em></h1></div>
+  <div class="conexao" id="conexao"></div>
+ </div>
+ <div class="wrap">
+  <nav class="nav" role="tablist" aria-label="Seções do painel">
+   <button role="tab" data-vista="produtos" aria-selected="true">Produtos</button>
+   <button role="tab" data-vista="categorias" aria-selected="false">Categorias</button>
+   <button role="tab" data-vista="aparencia" aria-selected="false">Cores do site</button>
+   <button role="tab" data-vista="loja" aria-selected="false">Dados da loja</button>
+  </nav>
+ </div>
+</header>
+
+<main>
+ <section class="vista wrap" id="v-produtos"><p class="vazio-lista">Carregando…</p></section>
+ <section class="vista wrap" id="v-categorias" hidden></section>
+ <section class="vista aparencia" id="v-aparencia" hidden></section>
+ <section class="vista wrap" id="v-loja" hidden></section>
+</main>
+
+<input type="file" id="arquivo" accept="image/jpeg,image/png,image/webp" hidden>
+
+<!-- Recorte da foto -->
+<div class="crop" id="crop" role="dialog" aria-modal="true" aria-labelledby="c-titulo" hidden>
+ <div class="crop-top"><div><b id="c-titulo">Enquadrar foto</b><small id="c-sub"></small></div><button class="ico" id="c-x" aria-label="Cancelar e fechar">×</button></div>
+ <div class="crop-body">
+  <div class="stage" id="stage" tabindex="0" aria-label="Área de recorte. Arraste para mover a foto; use as setas para mover e as teclas mais e menos para o zoom.">
+   <img id="c-img" alt="" draggable="false">
+   <div class="frame" id="frame"><i class="h nw" data-h="nw"></i><i class="h ne" data-h="ne"></i><i class="h sw" data-h="sw"></i><i class="h se" data-h="se"></i></div>
+   <div class="carregando" id="c-load">Carregando foto…</div>
+  </div>
+  <aside class="crop-side">
+   <p class="rot">Prévia na loja</p>
+   <div class="pv" id="pv"></div>
+   <div>
+    <div class="pv-mini" id="pv-mini"></div>
+    <label class="iguais" id="c-iguais-l"><input type="checkbox" id="c-iguais" checked><span>Usar este enquadramento em todos os lugares deste produto que usam esta mesma foto</span></label>
+    <p class="dica">Arraste a foto para posicionar. Puxe os cantos da moldura para recortar mais perto. Para o zoom, use os botões, a rodinha do mouse ou faça pinça com dois dedos. A foto original não é alterada.</p>
+   </div>
+  </aside>
+ </div>
+ <div class="crop-bar">
+  <div class="zoom"><button id="z-menos" aria-label="Diminuir zoom">−</button><span id="z-val">100%</span><button id="z-mais" aria-label="Aumentar zoom">+</button></div>
+  <div class="acts"><button id="c-reset">Redefinir</button><button id="c-cancel">Cancelar</button><button id="c-ok" class="ok">Confirmar</button></div>
+ </div>
+</div>
+
+<!-- Conectar ao GitHub -->
+<div class="modal" id="conectar" role="dialog" aria-modal="true" aria-labelledby="g-titulo" hidden>
+ <div class="caixa">
+  <h2 id="g-titulo">Conectar ao GitHub</h2>
+  <p id="g-motivo">Para salvar no site, o painel precisa de uma chave de acesso do GitHub (token). Você cria uma vez e ela fica guardada só neste aparelho.</p>
+  <ol>
+   <li>Abra <a id="g-link" href="#" target="_blank" rel="noopener noreferrer">Criar chave no GitHub</a>, entrando com a conta do site. O nome, a validade e a permissão já vêm preenchidos.</li>
+   <li>Em <b>Repository access</b>, escolha <b>Only select repositories</b> e marque <b id="g-repo">fada-fit</b>.</li>
+   <li>Confira se em <b>Permissions</b> está <b>Contents: Read and write</b>.</li>
+   <li>Clique em <b>Generate token</b>, copie o código (começa com <code>github_pat_</code>) e cole abaixo.</li>
+  </ol>
+  <input type="password" id="g-token" placeholder="Cole a chave aqui" autocomplete="off" spellcheck="false" aria-label="Chave do GitHub">
+  <label class="chk"><input type="checkbox" id="g-lembrar" checked> Lembrar neste aparelho</label>
+  <p class="nota">Não compartilhe esse código com ninguém. Ele só dá acesso aos arquivos do site e é usado apenas para falar com o GitHub. Em aparelho de outra pessoa, desmarque Lembrar neste aparelho.</p>
+  <p class="erro" id="g-erro" hidden></p>
+  <div class="acoes"><button class="b" id="g-cancel">Cancelar</button><button class="b p" id="g-ok">Conectar</button></div>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="painel/github.js"></script>
+<script src="painel/painel.js"></script>
+</body>
+</html>
