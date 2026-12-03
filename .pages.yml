@@ -161,6 +161,7 @@ content:
           - name: foto
             label: Foto do produto nesta cor
             type: image
+            description: "Opcional. Todas as fotos da peça aparecem sempre na página, qualquer que seja a cor escolhida. A cor só muda o que vai para o pedido."
           - name: enquadramento
             label: Enquadramento da foto desta cor
             type: object
