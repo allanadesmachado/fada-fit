@@ -101,9 +101,9 @@
         "esgotados": []
       },
       {
-        "nome": "Marinho",
-        "hex": "#141724",
-        "foto": "imagens/conjunto-gringa-cores.jpg",
+        "nome": "Preto",
+        "hex": "#14151C",
+        "foto": "imagens/conjuntos-cabide-preto-marrom.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "50",
@@ -163,9 +163,9 @@
         "esgotados": []
       },
       {
-        "nome": "Marinho",
-        "hex": "#141724",
-        "foto": "imagens/conjunto-gringa-cores.jpg",
+        "nome": "Preto",
+        "hex": "#14151C",
+        "foto": "imagens/conjuntos-cabide-preto-marrom.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "50",
@@ -195,7 +195,7 @@
     "descricao": "Top com brilho, alças finas e decote arredondado. Faz conjunto com o Short Platinê Bolso.",
     "destaque": false,
     "ativo": true,
-    "foto": "imagens/conjunto-platine-marinho-frente.jpg",
+    "foto": "imagens/conjunto-platine-preto-frente.jpg",
     "enquadramento": {
       "horizontal": "50",
       "vertical": "38",
@@ -203,9 +203,9 @@
     },
     "cores": [
       {
-        "nome": "Marinho",
-        "hex": "#394066",
-        "foto": "imagens/conjunto-platine-marinho-frente.jpg",
+        "nome": "Preto",
+        "hex": "#14151C",
+        "foto": "imagens/conjunto-platine-preto-frente.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "38",
@@ -213,7 +213,7 @@
         },
         "galeria": [
           {
-            "foto": "imagens/conjunto-platine-marinho-costas.jpg",
+            "foto": "imagens/conjunto-platine-preto-costas.jpg",
             "enquadramento": {
               "horizontal": "50",
               "vertical": "38",
@@ -225,9 +225,9 @@
         "esgotados": []
       },
       {
-        "nome": "Preto",
-        "hex": "#2E2D2D",
-        "foto": "imagens/conjunto-platine-cores.jpg",
+        "nome": "Marrom",
+        "hex": "#603226",
+        "foto": "imagens/conjuntos-cabide-preto-marrom.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "50",
@@ -257,7 +257,7 @@
     "descricao": "Short de cintura alta com brilho e bolso lateral, comprimento no meio da coxa. Faz conjunto com o Top Platinê.",
     "destaque": false,
     "ativo": true,
-    "foto": "imagens/conjunto-platine-marinho-frente.jpg",
+    "foto": "imagens/conjunto-platine-preto-frente.jpg",
     "enquadramento": {
       "horizontal": "50",
       "vertical": "60",
@@ -265,9 +265,9 @@
     },
     "cores": [
       {
-        "nome": "Marinho",
-        "hex": "#394066",
-        "foto": "imagens/conjunto-platine-marinho-frente.jpg",
+        "nome": "Preto",
+        "hex": "#14151C",
+        "foto": "imagens/conjunto-platine-preto-frente.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "60",
@@ -275,7 +275,7 @@
         },
         "galeria": [
           {
-            "foto": "imagens/conjunto-platine-marinho-costas.jpg",
+            "foto": "imagens/conjunto-platine-preto-costas.jpg",
             "enquadramento": {
               "horizontal": "50",
               "vertical": "60",
@@ -287,9 +287,9 @@
         "esgotados": []
       },
       {
-        "nome": "Preto",
-        "hex": "#2E2D2D",
-        "foto": "imagens/conjunto-platine-cores.jpg",
+        "nome": "Marrom",
+        "hex": "#603226",
+        "foto": "imagens/conjuntos-cabide-preto-marrom.jpg",
         "enquadramento": {
           "horizontal": "50",
           "vertical": "50",
