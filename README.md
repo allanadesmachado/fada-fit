@@ -52,8 +52,10 @@ em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular
      - **Grade diferente só para esta cor (opcional)**: quase sempre fica vazio. Só use se a cor
        é fabricada em menos tamanhos que o modelo (ex.: a cor Cinza só existe em P e M).
 
-     No site, ao tocar na bolinha da cor, a foto muda e os tamanhos mudam conforme aquela cor:
-     os esgotados aparecem riscados e não podem ser escolhidos.
+     No site, **todas as fotos da peça aparecem sempre** (foto principal, fotos das cores e
+     "mais fotos"), como miniaturas embaixo da foto grande, qualquer que seja a cor escolhida.
+     Tocar na bolinha da cor **não troca a foto**: só escolhe a cor que vai para o pedido e mostra
+     os tamanhos daquela cor (os esgotados aparecem riscados e não podem ser escolhidos).
 3. Clique em **Save** (salvar), no topo.
 
 ### Exemplo de tamanhos por cor
@@ -73,6 +75,33 @@ Legging com grade P, M, G, GG:
 **Apagar:** na lista de produtos, use o menu do item (ícone de três pontos ou lixeira) e salve.
 Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
 **Ordem:** os produtos aparecem no site na mesma ordem da lista. Arraste para reordenar.
+
+### Conjuntos (peças que combinam)
+
+Peças que formam conjunto (ex.: Top Gringa + Short Gringa) continuam sendo **produtos separados**,
+cada um com seu preço, cores e tamanhos. Para o site juntar as peças:
+
+1. Abra cada peça do conjunto e preencha **Nome do conjunto** com o **mesmo nome** em todas.
+   Ex.: `Gringa` no Top Gringa e no Short Gringa. Acentos e maiúsculas não importam.
+2. Salve. Pronto.
+
+O que muda no site:
+
+- **Página do produto:** aparece o quadro **"Complete o conjunto"** com a outra peça, a foto,
+  a cor e o tamanho dela. A outra peça já vem incluída, na mesma cor e no mesmo tamanho
+  que a cliente escolher (ela pode trocar ou tocar em "remover"). O botão vira
+  **"Adicionar o conjunto ao carrinho"** e coloca as duas peças no carrinho de uma vez.
+- **Carrinho:** se a cliente tem só uma peça do conjunto, o carrinho sugere a outra, com um botão
+  que já adiciona na mesma cor, tamanho e quantidade.
+- **Vitrine:** cada peça mostra "Faz conjunto com…" embaixo do preço.
+- **Página inicial:** a seção **"monte o seu conjunto"** mostra cada conjunto com o preço total.
+  Ela some sozinha se nenhum produto tiver nome de conjunto.
+
+**Desconto no conjunto (opcional):** em **Preço desta peça no conjunto**, coloque o preço da peça
+quando levada junto (ex.: `50` em vez de `55`). O site mostra o total do conjunto com o valor cheio
+riscado. Deixe vazio para não dar desconto.
+
+Para tirar uma peça do conjunto, apague o **Nome do conjunto** dela.
 
 ### Promoção
 
@@ -99,6 +128,26 @@ Acentos e maiúsculas não importam. Se o nome não tiver nenhuma palavra conhec
 categoria manualmente ou acrescente a palavra na categoria certa.
 
 > Dica para o código da cor: pesquise "seletor de cores" no Google, escolha a cor e copie o código que começa com `#`.
+
+## Carrinho e pedido pelo WhatsApp
+
+Na página do produto a cliente escolhe cor, tamanho e quantidade e toca em **Adicionar ao carrinho**.
+O botão **Carrinho**, no topo, mostra quantas peças ela já escolheu.
+
+No carrinho ela vê:
+
+- a lista das peças, com cor, tamanho, quantidade (dá para mudar ou remover) e preço;
+- o aviso **"Você precisa de X peças para comprar no atacado... faltam Y"**, com uma barra de
+  progresso. O X é o **Pedido mínimo** de **Dados da loja**;
+- sugestões: a peça que falta para completar um conjunto e, enquanto não chegar ao mínimo,
+  outras peças (as com selo Mais vendido aparecem primeiro);
+- o botão **Finalizar pedido no WhatsApp**, que só libera ao chegar no mínimo e abre o WhatsApp
+  da loja com a lista pronta (quantidade, peça, cor, tamanho, preço e total). Antes do mínimo,
+  há um link para enviar a lista mesmo assim e tirar dúvidas.
+
+O carrinho fica guardado no navegador da própria cliente (no celular ou computador dela) e não
+precisa de cadastro. A loja não vê carrinhos: o pedido chega só quando ela envia pelo WhatsApp.
+Não há nada para configurar no painel.
 
 ## Fotos
 
@@ -180,9 +229,13 @@ Formato de um produto em `data/produtos.json` (tamanhos por cor):
   "cores": [
     { "nome": "Rosé",  "hex": "#C9A3A0", "foto": "", "tamanhos": [], "esgotados": ["P", "GG"] },
     { "nome": "Cinza", "hex": "#8A8A8A", "foto": "", "tamanhos": ["M", "G"], "esgotados": [] }
-  ]
+  ],
+  "conjunto": "Flex", "precoConjunto": null
 }
 ```
+
+`conjunto`: produtos com o mesmo texto (sem diferenciar acento e maiúscula) formam um conjunto.
+`precoConjunto`: preço da peça quando comprada no conjunto; vazio ou maior que `preco` é ignorado.
 
 `tamanhos` vazio (ou ausente) na cor usa a grade do produto. `esgotados` ausente na cor usa o
 `esgotados` do produto, se existir (formato antigo, que continua funcionando).
