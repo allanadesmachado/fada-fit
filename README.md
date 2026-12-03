@@ -32,9 +32,12 @@ em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular
    - **Código do produto**: o endereço da página, em minúsculas e com hífen. Ex.: `legging-cintura-alta`.
      Cada produto precisa de um código diferente.
    - **Mostrar no site**: deixe marcado. Desmarque para esconder sem apagar.
-   - **Mostrar em "Mais vendidos"**: marque para aparecer na página inicial.
-   - **Categoria**: escolha na lista.
+   - **Selo "Mais vendido"**: vem desmarcado. Marque só se quiser o selo na foto e o produto
+     na seção "Mais vendidos" da página inicial.
+   - **Categoria (opcional)**: pode deixar vazio. O site descobre sozinho pelo nome do produto
+     (veja "Categoria automática" abaixo). Só escolha se o nome não tiver o tipo da peça.
    - **Preço**: só o número, com ponto nos centavos. Ex.: `144.90`. O site mostra "R$ 144,90".
+   - **Selo "Promoção"** e **Preço antigo**: veja "Promoção" abaixo.
    - **Descrição**: texto livre.
    - **Foto principal**: opcional. Sem ela, o site usa a foto da primeira cor.
    - **Tamanhos da grade**: marque todos os tamanhos que o modelo tem (ex.: P, M, G, GG).
@@ -42,6 +45,8 @@ em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular
      - nome (ex.: Rosé);
      - código da cor no formato `#RRGGBB` (ex.: `#E8A0B4`);
      - a foto do produto naquela cor;
+     - **Mais fotos desta cor (opcional)**: costas, detalhes etc. Aparecem como miniaturas
+       embaixo da foto, e a cliente toca para trocar;
      - **Tamanhos esgotados nesta cor**: marque os tamanhos que acabaram **só nesta cor**.
        Deixe vazio se a cor tem todos os tamanhos.
      - **Grade diferente só para esta cor (opcional)**: quase sempre fica vazio. Só use se a cor
@@ -69,6 +74,30 @@ Legging com grade P, M, G, GG:
 Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
 **Ordem:** os produtos aparecem no site na mesma ordem da lista. Arraste para reordenar.
 
+### Promoção
+
+1. Marque **Selo "Promoção"**.
+2. Em **Preço antigo, sem desconto**, coloque o valor de antes. Ex.: `169.90`.
+3. Em **Preço**, coloque o valor novo, com desconto. Ex.: `140`.
+
+O site mostra o selo "Promoção" na foto e o preço assim: ~~R$ 169,90~~ **R$ 140,00**.
+Para encerrar, desmarque **Selo "Promoção"** (pode deixar o preço antigo guardado) e volte o preço.
+
+### Categoria automática
+
+Se a **Categoria** do produto ficar vazia, o site lê o nome do produto e procura as
+**palavras** cadastradas em cada categoria (em **Categorias**). Exemplos com as palavras atuais:
+
+| Nome do produto      | Vai para     |
+|----------------------|--------------|
+| Macacão Platinê      | Macaquinhos  |
+| Top Nadador Rosé     | Tops         |
+| Legging Flare        | Leggings     |
+| Short Saia Cintura   | Shorts       |
+
+Acentos e maiúsculas não importam. Se o nome não tiver nenhuma palavra conhecida, escolha a
+categoria manualmente ou acrescente a palavra na categoria certa.
+
 > Dica para o código da cor: pesquise "seletor de cores" no Google, escolha a cor e copie o código que começa com `#`.
 
 ## Fotos
@@ -81,14 +110,33 @@ Para só esconder por um tempo, prefira desmarcar **Mostrar no site**.
 - Dê nomes simples aos arquivos, sem acentos nem espaços. Ex.: `legging-rose-frente.jpg`.
 - Apagar um produto **não** apaga as fotos dele. Para liberar espaço, apague-as em **Media**.
 
+### Enquadramento das fotos
+
+Toda foto (principal, de cada cor, da galeria e das categorias) tem logo abaixo um campo
+**Enquadramento**, com três escolhas simples. Tudo é opcional: vazio = foto centralizada, sem zoom.
+
+- **Posição vertical**: *Topo* mostra mais o rosto; *Base* mostra mais os pés.
+- **Zoom**: aproxima a foto. Use quando a modelo ou a peça aparece pequena.
+- **Posição horizontal**: com zoom, escolhe para qual lado a foto se aproxima.
+  Ex.: numa foto com duas peças no cabide, *Bem à direita* + zoom *Máximo* mostra só a peça da direita.
+
+Salve e confira no site (no celular também). Se cortou demais, diminua o zoom.
+
+> **Foto das cores no cabide:** quando uma cor ainda não tem foto no corpo, use a foto do
+> cabide **inteira**, com todas as cores à mostra: Posição *Centro* e Zoom *Sem zoom*.
+> Não aproxime só na peça daquela cor.
+
 ## Categorias
 
-Em **Categorias** você muda o nome e a foto de cada categoria.
+Em **Categorias** você muda o nome, a foto e as **palavras** de cada categoria. As palavras
+são o que o site procura no nome do produto para colocá-lo na categoria sozinho
+(ex.: Leggings tem `legging`, `calca`, `flare`). Escreva no singular e sem acento.
 
-Para **criar uma categoria nova** são dois passos (o segundo é para ela aparecer na
-lista de escolha dos produtos):
+Para **criar uma categoria nova**, o passo 1 já basta para os produtos entrarem nela pelo nome.
+O passo 2 é opcional: só serve para ela aparecer também na lista de escolha manual dos produtos.
 
-1. Em **Categorias**, adicione o nome (ex.: Conjuntos) e o código (ex.: `conjuntos`). Salve.
+1. Em **Categorias**, adicione o nome (ex.: Conjuntos), o código (ex.: `conjuntos`) e as
+   palavras (ex.: `conjunto`, `kit`). Salve.
 2. No GitHub, abra o arquivo `.pages.yml`, clique no lápis (editar) e, na parte `categoria`
    dos produtos, acrescente uma linha igual às outras:
 

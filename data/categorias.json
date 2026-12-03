@@ -2,21 +2,48 @@
   {
     "id": "tops",
     "nome": "Tops",
-    "foto": ""
+    "foto": "",
+    "palavras": [
+      "top",
+      "cropped",
+      "sutia",
+      "bra",
+      "regata",
+      "blusa",
+      "camiseta"
+    ]
   },
   {
     "id": "shorts",
     "nome": "Shorts",
-    "foto": ""
+    "foto": "",
+    "palavras": [
+      "short",
+      "bermuda",
+      "saia",
+      "saia short"
+    ]
   },
   {
     "id": "macaquinhos",
     "nome": "Macaquinhos",
-    "foto": ""
+    "foto": "",
+    "palavras": [
+      "macaquinho",
+      "macacao",
+      "body",
+      "jumpsuit"
+    ]
   },
   {
     "id": "leggings",
     "nome": "Leggings",
-    "foto": ""
+    "foto": "",
+    "palavras": [
+      "legging",
+      "calca",
+      "flare",
+      "bailarina"
+    ]
   }
 ]
