@@ -63,6 +63,14 @@ content:
         label: Foto principal
         type: image
         description: "Usada na vitrine. Se ficar vazia, o site usa a foto da primeira cor."
+      - name: tamanhos
+        label: Tamanhos da grade
+        type: select
+        required: true
+        description: "Todos os tamanhos que o modelo tem. O que está esgotado em cada cor você marca dentro da própria cor, logo abaixo (em Cores)."
+        options:
+          multiple: true
+          values: [PP, P, M, G, GG, XG, "Único"]
       - name: cores
         label: Cores
         type: object
@@ -88,20 +96,20 @@ content:
           - name: foto
             label: Foto do produto nesta cor
             type: image
-      - name: tamanhos
-        label: Tamanhos da grade
-        type: select
-        required: true
-        options:
-          multiple: true
-          values: [PP, P, M, G, GG, XG, "Único"]
-      - name: esgotados
-        label: Tamanhos esgotados
-        type: select
-        description: "Marque os tamanhos sem estoque. Eles aparecem riscados no site."
-        options:
-          multiple: true
-          values: [PP, P, M, G, GG, XG, "Único"]
+          - name: esgotados
+            label: Tamanhos esgotados nesta cor
+            type: select
+            description: "Marque os tamanhos que acabaram NESTA cor. Eles aparecem riscados quando a cliente escolhe esta cor. Deixe vazio se tem todos."
+            options:
+              multiple: true
+              values: [PP, P, M, G, GG, XG, "Único"]
+          - name: tamanhos
+            label: Grade diferente só para esta cor (opcional)
+            type: select
+            description: "Quase sempre fica VAZIO. Só preencha se esta cor é fabricada em menos tamanhos que o modelo (ex.: só P e M). Vazio = usa os \"Tamanhos da grade\" do produto."
+            options:
+              multiple: true
+              values: [PP, P, M, G, GG, XG, "Único"]
 
   # ────────────────────────────── CATEGORIAS ──────────────────────────────
   - name: categorias
