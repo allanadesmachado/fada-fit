@@ -1,24 +1,22 @@
-{
-  "categorias": [
-    {
-      "id": "tops",
-      "nome": "Tops",
-      "foto": ""
-    },
-    {
-      "id": "shorts",
-      "nome": "Shorts",
-      "foto": ""
-    },
-    {
-      "id": "macaquinhos",
-      "nome": "Macaquinhos",
-      "foto": ""
-    },
-    {
-      "id": "leggings",
-      "nome": "Leggings",
-      "foto": ""
-    }
-  ]
-}
+[
+  {
+    "id": "tops",
+    "nome": "Tops",
+    "foto": ""
+  },
+  {
+    "id": "shorts",
+    "nome": "Shorts",
+    "foto": ""
+  },
+  {
+    "id": "macaquinhos",
+    "nome": "Macaquinhos",
+    "foto": ""
+  },
+  {
+    "id": "leggings",
+    "nome": "Leggings",
+    "foto": ""
+  }
+]
