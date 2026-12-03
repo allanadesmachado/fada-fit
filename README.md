@@ -95,6 +95,10 @@ Toda foto (principal, de cada cor, da galeria e das categorias) tem logo abaixo 
 
 Salve e confira no site (no celular também). Se cortou demais, diminua o zoom.
 
+> **Foto das cores no cabide:** quando uma cor ainda não tem foto no corpo, use a foto do
+> cabide **inteira**, com todas as cores à mostra: Posição *Centro* e Zoom *Sem zoom*.
+> Não aproxime só na peça daquela cor.
+
 ## Categorias
 
 Em **Categorias** você muda o nome e a foto de cada categoria.
