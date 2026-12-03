@@ -254,6 +254,11 @@ código de cor no formato `#RRGGBB` (ex.: `#F8ECEB`).
   copie o código que começa com `#`.
 - Depois de salvar, espere 1 ou 2 minutos e atualize o site. Confira no celular também.
 
+> **Primeira letra maiúscula automática:** o site sempre mostra com a primeira letra maiúscula o
+> nome do produto, a descrição, o nome do conjunto, o nome das cores, o nome das categorias, o lema
+> e o aviso do topo. Se você digitar "legging flare", aparece "Legging flare". O resto do texto fica
+> como você escreveu, e tamanhos e códigos de cor não mudam.
+
 ## Dados da loja
 
 Em **Dados da loja**:

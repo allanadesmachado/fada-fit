@@ -422,7 +422,7 @@ content:
       - name: lema
         label: Frase da marca
         type: string
-        description: "Ex.: você é o seu padrão"
+        description: "Ex.: Você é o seu padrão"
       - name: whatsapp
         label: WhatsApp
         type: string
