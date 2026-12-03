@@ -12,26 +12,37 @@
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "GG"
+        ]
       },
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Cinza",
         "hex": "#8A8A8A",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [
+          "P",
+          "M",
+          "G"
+        ],
+        "esgotados": [
+          "M"
+        ]
       }
     ],
     "tamanhos": [
       "P",
       "M",
       "G",
-      "GG"
-    ],
-    "esgotados": [
       "GG"
     ]
   },
@@ -48,12 +59,18 @@
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Grafite",
         "hex": "#4A4A4A",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "P"
+        ]
       }
     ],
     "tamanhos": [
@@ -61,8 +78,7 @@
       "M",
       "G",
       "GG"
-    ],
-    "esgotados": []
+    ]
   },
   {
     "id": "top-halter-rose",
@@ -77,26 +93,35 @@
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "P"
+        ]
       },
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Cinza",
         "hex": "#B5B5B5",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "P",
+          "M",
+          "G"
+        ]
       }
     ],
     "tamanhos": [
       "P",
       "M",
       "G"
-    ],
-    "esgotados": [
-      "P"
     ]
   },
   {
@@ -112,12 +137,16 @@
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       }
     ],
     "tamanhos": [
@@ -125,8 +154,7 @@
       "M",
       "G",
       "GG"
-    ],
-    "esgotados": []
+    ]
   },
   {
     "id": "short-air-cinza",
@@ -141,17 +169,27 @@
       {
         "nome": "Cinza",
         "hex": "#8A8A8A",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "M"
+        ]
       },
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "GG"
+        ]
       }
     ],
     "tamanhos": [
@@ -159,9 +197,6 @@
       "M",
       "G",
       "GG"
-    ],
-    "esgotados": [
-      "M"
     ]
   },
   {
@@ -177,20 +212,23 @@
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Grafite",
         "hex": "#4A4A4A",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       }
     ],
     "tamanhos": [
       "P",
       "M",
       "G"
-    ],
-    "esgotados": []
+    ]
   },
   {
     "id": "short-flex-preto",
@@ -205,12 +243,16 @@
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Cinza",
         "hex": "#B5B5B5",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       }
     ],
     "tamanhos": [
@@ -218,8 +260,7 @@
       "M",
       "G",
       "GG"
-    ],
-    "esgotados": []
+    ]
   },
   {
     "id": "legging-flex-rose",
@@ -234,27 +275,35 @@
       {
         "nome": "Rosé",
         "hex": "#C9A3A0",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": [
+          "P",
+          "GG"
+        ]
       },
       {
         "nome": "Preto",
         "hex": "#111111",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [],
+        "esgotados": []
       },
       {
         "nome": "Cinza",
         "hex": "#8A8A8A",
-        "foto": ""
+        "foto": "",
+        "tamanhos": [
+          "M",
+          "G"
+        ],
+        "esgotados": []
       }
     ],
     "tamanhos": [
       "P",
       "M",
       "G",
-      "GG"
-    ],
-    "esgotados": [
-      "P",
       "GG"
     ]
   }

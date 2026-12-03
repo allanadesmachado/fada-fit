@@ -37,12 +37,32 @@ em **1 a 3 minutos**. Se não aparecer, recarregue a página do site (no celular
    - **Preço**: só o número, com ponto nos centavos. Ex.: `144.90`. O site mostra "R$ 144,90".
    - **Descrição**: texto livre.
    - **Foto principal**: opcional. Sem ela, o site usa a foto da primeira cor.
-   - **Cores**: clique em **Add an entry** para cada cor. Para cada uma: nome (ex.: Rosé),
-     código da cor no formato `#RRGGBB` (ex.: `#E8A0B4`) e a foto do produto naquela cor.
-     No site, ao tocar na bolinha da cor, a foto muda.
-   - **Tamanhos da grade**: marque todos os tamanhos que o modelo tem.
-   - **Tamanhos esgotados**: marque os que estão sem estoque. Eles aparecem riscados.
+   - **Tamanhos da grade**: marque todos os tamanhos que o modelo tem (ex.: P, M, G, GG).
+   - **Cores**: clique em **Add an entry** para cada cor. Para cada uma:
+     - nome (ex.: Rosé);
+     - código da cor no formato `#RRGGBB` (ex.: `#E8A0B4`);
+     - a foto do produto naquela cor;
+     - **Tamanhos esgotados nesta cor**: marque os tamanhos que acabaram **só nesta cor**.
+       Deixe vazio se a cor tem todos os tamanhos.
+     - **Grade diferente só para esta cor (opcional)**: quase sempre fica vazio. Só use se a cor
+       é fabricada em menos tamanhos que o modelo (ex.: a cor Cinza só existe em P e M).
+
+     No site, ao tocar na bolinha da cor, a foto muda e os tamanhos mudam conforme aquela cor:
+     os esgotados aparecem riscados e não podem ser escolhidos.
 3. Clique em **Save** (salvar), no topo.
+
+### Exemplo de tamanhos por cor
+
+Legging com grade P, M, G, GG:
+
+| Cor   | Tamanhos esgotados nesta cor | Grade diferente | O que aparece no site          |
+|-------|------------------------------|-----------------|--------------------------------|
+| Rosé  | P, GG                        | (vazio)         | P ~~riscado~~, M, G, GG ~~riscado~~ |
+| Preto | (vazio)                      | (vazio)         | P, M, G, GG                    |
+| Cinza | (vazio)                      | M, G            | só M e G                       |
+
+**Quando um tamanho volta ao estoque:** abra o produto, abra a cor e desmarque o tamanho em
+**Tamanhos esgotados nesta cor**. Salve.
 
 **Editar:** abra o produto na lista, mude o que quiser e salve.
 **Apagar:** na lista de produtos, use o menu do item (ícone de três pontos ou lixeira) e salve.
@@ -102,6 +122,22 @@ Em **Dados da loja**:
   **Actions** (no GitHub) a publicação do GitHub Pages.
 
 ## Para quem for mexer no código
+
+Formato de um produto em `data/produtos.json` (tamanhos por cor):
+
+```json
+{
+  "id": "legging-flex-rose", "nome": "Legging Flex", "categoria": "leggings",
+  "tamanhos": ["P", "M", "G", "GG"],
+  "cores": [
+    { "nome": "Rosé",  "hex": "#C9A3A0", "foto": "", "tamanhos": [], "esgotados": ["P", "GG"] },
+    { "nome": "Cinza", "hex": "#8A8A8A", "foto": "", "tamanhos": ["M", "G"], "esgotados": [] }
+  ]
+}
+```
+
+`tamanhos` vazio (ou ausente) na cor usa a grade do produto. `esgotados` ausente na cor usa o
+`esgotados` do produto, se existir (formato antigo, que continua funcionando).
 
 Para testar no computador, rode um servidor local (ex.: `python3 -m http.server`) e abra
 `http://localhost:8000/fada-fit.html`. Abrir o arquivo direto (file://) não carrega os JSON.
