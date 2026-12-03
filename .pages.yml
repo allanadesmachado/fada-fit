@@ -36,14 +36,14 @@ content:
         default: true
         description: "Desmarque para esconder o produto sem apagá-lo."
       - name: destaque
-        label: Mostrar em "Mais vendidos"
+        label: Selo "Mais vendido"
         type: boolean
         default: false
+        description: "Marque para mostrar o selo \"Mais vendido\" na foto e colocar o produto na seção \"Mais vendidos\" da página inicial."
       - name: categoria
-        label: Categoria
+        label: Categoria (opcional)
         type: select
-        required: true
-        description: "Para criar uma categoria nova, veja o README (seção \"Categorias\")."
+        description: "Pode deixar vazio: o site descobre a categoria pelo nome do produto (ex.: \"Legging...\" vai para Leggings). Só escolha aqui se o nome não tiver o tipo da peça."
         options:
           values:
             - { value: tops, label: Tops }
@@ -55,7 +55,18 @@ content:
         type: number
         options:
           min: 0
-        description: "Só o número, com ponto nos centavos. Ex.: 144.90. Deixe vazio para não mostrar preço."
+        description: "Só o número, com ponto nos centavos. Ex.: 144.90. Deixe vazio para não mostrar preço. Em promoção, coloque aqui o preço novo (com desconto)."
+      - name: promocao
+        label: Selo "Promoção"
+        type: boolean
+        default: false
+        description: "Marque para mostrar o selo \"Promoção\" e o preço antigo riscado. Desmarque para encerrar a promoção."
+      - name: precoAntigo
+        label: Preço antigo, sem desconto (R$)
+        type: number
+        options:
+          min: 0
+        description: "Só vale com o selo Promoção marcado. Aparece riscado ao lado do preço atual. Ex.: 169.90"
       - name: descricao
         label: Descrição
         type: text
@@ -276,6 +287,11 @@ content:
           regex: '^[a-z0-9]+(-[a-z0-9]+)*$'
           message: "Use só letras minúsculas sem acento, números e hífen. Ex.: conjuntos"
         description: "Precisa ser igual ao código usado na lista de categorias dos produtos (veja o README)."
+      - name: palavras
+        label: Palavras que identificam a categoria
+        type: string
+        list: true
+        description: "Se o nome do produto tiver uma destas palavras, ele entra nesta categoria sozinho. Escreva no singular, sem acento. Ex.: legging, calca"
       - name: foto
         label: Foto da categoria
         type: image
