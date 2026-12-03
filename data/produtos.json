@@ -11,9 +11,9 @@
     "ativo": true,
     "foto": "imagens/macacao-platine-marinho-frente.jpg",
     "enquadramento": {
-      "horizontal": "50",
-      "vertical": "60",
-      "zoom": "1.2"
+      "horizontal": 50,
+      "vertical": 60,
+      "zoom": 1.2
     },
     "cores": [
       {
@@ -21,17 +21,17 @@
         "hex": "#2B2F4D",
         "foto": "imagens/macacao-platine-marinho-frente.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "60",
-          "zoom": "1.2"
+          "horizontal": 50,
+          "vertical": 60,
+          "zoom": 1.2
         },
         "galeria": [
           {
             "foto": "imagens/macacao-platine-marinho-costas.jpg",
             "enquadramento": {
-              "horizontal": "50",
-              "vertical": "60",
-              "zoom": "1.2"
+              "horizontal": 50,
+              "vertical": 60,
+              "zoom": 1.2
             }
           }
         ],
@@ -43,9 +43,9 @@
         "hex": "#282627",
         "foto": "imagens/macacao-platine-cores.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "50",
-          "zoom": "1"
+          "horizontal": 50,
+          "vertical": 50,
+          "zoom": 1
         },
         "galeria": [],
         "tamanhos": [],
@@ -73,9 +73,9 @@
     "ativo": true,
     "foto": "imagens/conjunto-gringa-marrom-frente.jpg",
     "enquadramento": {
-      "horizontal": "50",
-      "vertical": "38",
-      "zoom": "1.8"
+      "horizontal": 50,
+      "vertical": 38,
+      "zoom": 1.8
     },
     "cores": [
       {
@@ -83,17 +83,17 @@
         "hex": "#603226",
         "foto": "imagens/conjunto-gringa-marrom-frente.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "38",
-          "zoom": "1.8"
+          "horizontal": 50,
+          "vertical": 38,
+          "zoom": 1.8
         },
         "galeria": [
           {
             "foto": "imagens/conjunto-gringa-marrom-costas.jpg",
             "enquadramento": {
-              "horizontal": "50",
-              "vertical": "38",
-              "zoom": "1.8"
+              "horizontal": 50,
+              "vertical": 38,
+              "zoom": 1.8
             }
           }
         ],
@@ -105,9 +105,9 @@
         "hex": "#14151C",
         "foto": "imagens/conjunto-gringa-cores.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "50",
-          "zoom": "1"
+          "horizontal": 50,
+          "vertical": 50,
+          "zoom": 1
         },
         "galeria": [],
         "tamanhos": [],
@@ -135,9 +135,9 @@
     "ativo": true,
     "foto": "imagens/conjunto-gringa-marrom-frente.jpg",
     "enquadramento": {
-      "horizontal": "50",
-      "vertical": "60",
-      "zoom": "1.8"
+      "horizontal": 50,
+      "vertical": 60,
+      "zoom": 1.8
     },
     "cores": [
       {
@@ -145,17 +145,17 @@
         "hex": "#603226",
         "foto": "imagens/conjunto-gringa-marrom-frente.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "60",
-          "zoom": "1.8"
+          "horizontal": 50,
+          "vertical": 60,
+          "zoom": 1.8
         },
         "galeria": [
           {
             "foto": "imagens/conjunto-gringa-marrom-costas.jpg",
             "enquadramento": {
-              "horizontal": "50",
-              "vertical": "60",
-              "zoom": "1.8"
+              "horizontal": 50,
+              "vertical": 60,
+              "zoom": 1.8
             }
           }
         ],
@@ -167,9 +167,9 @@
         "hex": "#14151C",
         "foto": "imagens/conjunto-gringa-cores.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "50",
-          "zoom": "1"
+          "horizontal": 50,
+          "vertical": 50,
+          "zoom": 1
         },
         "galeria": [],
         "tamanhos": [],
@@ -197,9 +197,9 @@
     "ativo": true,
     "foto": "imagens/conjunto-platine-marinho-frente.jpg",
     "enquadramento": {
-      "horizontal": "50",
-      "vertical": "38",
-      "zoom": "1.8"
+      "horizontal": 50,
+      "vertical": 38,
+      "zoom": 1.8
     },
     "cores": [
       {
@@ -207,17 +207,17 @@
         "hex": "#394066",
         "foto": "imagens/conjunto-platine-marinho-frente.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "38",
-          "zoom": "1.8"
+          "horizontal": 50,
+          "vertical": 38,
+          "zoom": 1.8
         },
         "galeria": [
           {
             "foto": "imagens/conjunto-platine-marinho-costas.jpg",
             "enquadramento": {
-              "horizontal": "50",
-              "vertical": "38",
-              "zoom": "1.8"
+              "horizontal": 50,
+              "vertical": 38,
+              "zoom": 1.8
             }
           }
         ],
@@ -229,9 +229,9 @@
         "hex": "#2E2D2D",
         "foto": "imagens/conjunto-platine-cores.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "50",
-          "zoom": "1"
+          "horizontal": 50,
+          "vertical": 50,
+          "zoom": 1
         },
         "galeria": [],
         "tamanhos": [],
@@ -259,9 +259,9 @@
     "ativo": true,
     "foto": "imagens/conjunto-platine-marinho-frente.jpg",
     "enquadramento": {
-      "horizontal": "50",
-      "vertical": "60",
-      "zoom": "1.8"
+      "horizontal": 50,
+      "vertical": 60,
+      "zoom": 1.8
     },
     "cores": [
       {
@@ -269,17 +269,17 @@
         "hex": "#394066",
         "foto": "imagens/conjunto-platine-marinho-frente.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "60",
-          "zoom": "1.8"
+          "horizontal": 50,
+          "vertical": 60,
+          "zoom": 1.8
         },
         "galeria": [
           {
             "foto": "imagens/conjunto-platine-marinho-costas.jpg",
             "enquadramento": {
-              "horizontal": "50",
-              "vertical": "60",
-              "zoom": "1.8"
+              "horizontal": 50,
+              "vertical": 60,
+              "zoom": 1.8
             }
           }
         ],
@@ -291,9 +291,9 @@
         "hex": "#2E2D2D",
         "foto": "imagens/conjunto-platine-cores.jpg",
         "enquadramento": {
-          "horizontal": "50",
-          "vertical": "50",
-          "zoom": "1"
+          "horizontal": 50,
+          "vertical": 50,
+          "zoom": 1
         },
         "galeria": [],
         "tamanhos": [],
